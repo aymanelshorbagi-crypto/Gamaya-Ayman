@@ -395,7 +395,7 @@
         <!-- ============ الإدارة والنشر ============ -->
         <section class="view" id="view-admin">
           <h2 class="sec">حساب الأدمن (جوجل)</h2>
-          <p class="tiny muted" style="margin:-4px 0 12px">نسخة الملف الشغالة دلوقتي: <b>v6</b> — لو الرقم ده على الموقع اللايف مختلف، يبقى الملف الجديد لسه ما اترفعش والموقع شغال بنسخة قديمة.</p>
+          <p class="tiny muted" style="margin:-4px 0 12px">نسخة الملف الشغالة دلوقتي: <b>v7</b> — لو الرقم ده على الموقع اللايف مختلف، يبقى الملف الجديد لسه ما اترفعش والموقع شغال بنسخة قديمة.</p>
           <div class="card">
             <div id="adminAuthBox"></div>
             <div class="divider"></div>
@@ -614,7 +614,7 @@
        - بدون Firebase: البيانات على هذا الجهاز فقط (localStorage)
        ===================================================================== */
 
-    var APP_BUILD = 'v6';   // رقم نسخة الملف — بيظهر في أول صفحة الإدارة عشان التأكد إن الموقع اللايف شغال بأحدث ملف
+    var APP_BUILD = 'v7';   // رقم نسخة الملف — بيظهر في أول صفحة الإدارة عشان التأكد إن الموقع اللايف شغال بأحدث ملف
     var LS_STATE = 'gameya_deploy_state_v1';
     var LS_STATE_TS = 'gameya_deploy_state_ts_v1';
     var LS_FB    = 'gameya_deploy_fbconfig_v1';
@@ -647,6 +647,7 @@
     var pushRetryCount = 0, pushRetryTimer = null;
     var unlocked = false;
     var googleUnlocked = false;   // الدخول الحالي تم بحساب جوجل الأدمن (يُفعّل إعادة تعيين الرقم السري)
+    var pendingGoogleUnlock = false;   // المستخدم داس بنفسه زر جوجل في شاشة القفل وينتظر اكتمال الدخول — دي الحالة الوحيدة اللي دخول جوجل يفتح فيها القفل
     var lastActivityAt = Date.now();   // آخر نشاط — أساس القفل التلقائي عند الخمول
     var hiddenAt = 0;                  // وقت إخفاء التطبيق/سكون الشاشة — أساس القفل عند الرجوع
     var editingMemberId = null, payContext = null, stmtMemberId = null, confirmCb = null;
@@ -822,7 +823,7 @@
       var code = err && err.code ? err.code : '';
       lastPushError = (code ? '[' + code + '] ' : '') + (err && err.message ? err.message : 'خطأ غير معروف');
       fbInitError = 'حفظ البيانات على Firestore فشل: ' + lastPushError +
-        ' — ملحوظة: قاعدة Firestore المنشورة لمسار gameya/state (قراءة وكتابة لإيميل الأدمن فقط) صحيحة ومطابقة لمسار الكتابة في البرنامج، فمتغيّرهاش. اتأكد بدلاً من كده من: (١) إن الكونسول اللي فاتحه على نفس المشروع اللي البرنامج متصل بيه: «' + (fbCfg && fbCfg.projectId ? fbCfg.projectId : '') + '» — البيانات بتظهر في Firestore Database ← Data ← مجموعة gameya ← مستند state. (٢) إن الموقع اللايف شغال بأحدث نسخة ملف (رقم النسخة v6 مكتوب في أول صفحة الإدارة هنا). (٣) إن دخولك بحساب الأدمن نفسه واتصال الإنترنت شغال. وبعدين دوس «رفع البيانات إلى Firestore الآن».';
+        ' — ملحوظة: قاعدة Firestore المنشورة لمسار gameya/state (قراءة وكتابة لإيميل الأدمن فقط) صحيحة ومطابقة لمسار الكتابة في البرنامج، فمتغيّرهاش. اتأكد بدلاً من كده من: (١) إن الكونسول اللي فاتحه على نفس المشروع اللي البرنامج متصل بيه: «' + (fbCfg && fbCfg.projectId ? fbCfg.projectId : '') + '» — البيانات بتظهر في Firestore Database ← Data ← مجموعة gameya ← مستند state. (٢) إن الموقع اللايف شغال بأحدث نسخة ملف (رقم النسخة v7 مكتوب في أول صفحة الإدارة هنا). (٣) إن دخولك بحساب الأدمن نفسه واتصال الإنترنت شغال. وبعدين دوس «رفع البيانات إلى Firestore الآن».';
       updateConnBadge(); renderFbStatus();
       toast('البيانات اتحفظت على الجهاز بس ما وصلتش Firestore — شوف «حالة الربط» في صفحة الإدارة');
       /* إعادة محاولة تلقائية بتراجع تدريجي */
@@ -930,12 +931,19 @@
       fbAuth.onAuthStateChanged(function(user){
         fbUser = user || null;
         if (fbUser && isAdminUser()){
-          if (sessionStorage.getItem(SS_UNLOCK) !== '1'){
-            sessionStorage.setItem(SS_UNLOCK, '1');
-          }
-          googleUnlocked = true;
-          unlocked = true; lastActivityAt = Date.now(); hideLock();
           subscribeRemote();
+          /* دخول جوجل المحفوظ في المتصفح (Firebase بيفتكره تلقائياً عند كل
+             تحميل) لا يفتح القفل لوحده أبداً — كان هو سبب إن شاشة الرقم السري
+             تظهر لحظة وبعدين البرنامج يفتح من غير ما حد يكتب الرقم.
+             الفتح بجوجل يحصل بس لو المستخدم داس زر جوجل في شاشة القفل بنفسه
+             في نفس التحميل ده (pendingGoogleUnlock). */
+          if (pendingGoogleUnlock){
+            pendingGoogleUnlock = false;
+            googleUnlocked = true;
+            unlockSuccess('تم الفتح بحساب جوجل الأدمن');
+          } else if (unlocked){
+            googleUnlocked = true;
+          }
         } else if (fbUser && !isAdminUser()){
           toast('هذا الحساب ليس حساب الأدمن — تم تسجيل الخروج');
           fbAuth.signOut();
@@ -1006,6 +1014,7 @@
       }
       var provider = new firebase.auth.GoogleAuthProvider();
       fbAuth.signInWithPopup(provider).catch(function(err){
+        pendingGoogleUnlock = false;   // الدخول ما كمّلش — مفيش فتح معلّق
         if (err && err.code === 'auth/unauthorized-domain'){
           toast('النطاق غير مسموح: أضف نطاق موقعك في Firebase ← Authentication ← Authorized domains');
           setFbStatus('bad', 'حالة الربط: تسجيل الدخول اترفض — النطاق غير مسموح',
@@ -1125,7 +1134,8 @@
       }
     }
     function unlockSuccess(msg){
-      try { sessionStorage.setItem(SS_UNLOCK, '1'); } catch(e){}
+      /* لا تُحفظ أي «جلسة مفتوحة»: كل تحميل جديد للصفحة يبدأ مقفولاً ويطلب
+         الرقم السري من جديد — الفتح هنا يسري على التحميل الحالي بس */
       unlocked = true; lastActivityAt = Date.now(); hideLock();
       if (msg) toast(msg);
       renderAll(); renderAdmin();
@@ -1722,6 +1732,11 @@
         html = html.replace(/class="view( active)?" id="view-([a-z]+)"/g, function(m, a, v){
           return 'class="view' + (v === 'home' ? ' active' : '') + '" id="view-' + v + '"';
         });
+        /* تطبيع حالة القفل كمان: التحميل بيتم والبرنامج مفتوح، فـ outerHTML
+           بيخبّز body من غير كلاس locked وشاشة القفل واخدة كلاس hidden —
+           بنرجّع النسخة المحمَّلة تبدأ مقفولة دايماً زي الأصل بالظبط */
+        html = html.replace(/<body[^>]*>/, '<body class="locked">');
+        html = html.replace(/<div id="lockScreen"( class="[^"]*")?>/, '<div id="lockScreen">');
         var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = 'index.html';
@@ -1753,7 +1768,7 @@
       $('lockBtn').addEventListener('click', lockNow);
       $('lockGoogleBtn').addEventListener('click', function(){
         if (fbUser && isAdminUser()){ googleUnlocked = true; unlockSuccess('تم الفتح بحساب جوجل الأدمن'); return; }
-        if (fbAuth){ googleSignIn(); }
+        if (fbAuth){ pendingGoogleUnlock = true; googleSignIn(); }
         else {
           $('lockErr').textContent = 'Firebase لسه مش مربوط: ادخل بالرقم السري أول مرة، واربط Firebase من صفحة «الإدارة والنشر» — بعدها الدخول بجوجل هيشتغل من هنا.';
         }
@@ -2074,11 +2089,12 @@
       switchView('home');   // البداية دايماً على الرئيسية مهما كان التبويب المحفوظ في نسخة الملف
       initFirebase();
       renderAdmin();
-      if (sessionStorage.getItem(SS_UNLOCK) === '1' || (fbUser && isAdminUser())){
-        unlocked = true; hideLock();
-      } else {
-        showLock();
-      }
+      /* كل فتح جديد للصفحة يبدأ مقفولاً دائماً ويطلب الرقم السري:
+         مفيش تخطٍّ تلقائي لا من جلسة فتح محفوظة في المتصفح ولا من دخول
+         جوجل المحفوظ — وأي علامة فتح قديمة محفوظة من نسخ سابقة بتتمسح */
+      try { sessionStorage.removeItem(SS_UNLOCK); } catch(e){}
+      unlocked = false; googleUnlocked = false; pendingGoogleUnlock = false;
+      showLock();
     })();
     </script>
   </body>

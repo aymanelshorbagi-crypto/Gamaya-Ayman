@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="برنامج إدارة الجمعية — نسخة قابلة للنشر على GitHub وCloudflare مع Firebase وكلمة مرور وصفحة إدارة بجيميل الأدمن." />
+    <meta name="description" content="برنامج إدارة الجمعية — نسخة قابلة للنشر على GitHub وCloudflare مع Firebase ورقم سري (PIN) وصفحة إدارة بجيميل الأدمن." />
     <link rel="icon" href="data:," />
     <title>برنامج الجمعية — نسخة النشر</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,27 +22,28 @@
     </script>
     <style>
       :root{
-        --gold:#c9a227; --gold-2:#a9861d; --gold-soft:rgba(201,162,39,.14);
-        --emerald:#0b5138; --emerald-deep:#06392b;
+        --brand:#14467c; --brand-deep:#0a2547;
         --radius:14px;
       }
       [data-theme="dark"]{
         color-scheme:dark;
-        --bg:#07120e; --bg-2:#0a1a14; --surface:#0d2018; --surface-2:#123024; --surface-3:#173b2a;
-        --line:#1f4633; --line-soft:#173325;
-        --text:#eef5f0; --text-2:#b9cec2; --text-3:#7f9c8c;
+        --accent:#8db8e8; --accent-2:#8db8e8; --accent-soft:rgba(91,147,214,.16);
+        --bg:#0a121f; --bg-2:#0d1726; --surface:#111e30; --surface-2:#16283f; --surface-3:#1d3552;
+        --line:#27405e; --line-soft:#1d324c;
+        --text:#edf3fa; --text-2:#b3c6da; --text-3:#7e97b1;
         --ok:#3ecf7a; --warn:#e8b93e; --bad:#ff7a6b;
-        --input:#0a1a14; --shadow:0 10px 30px rgba(0,0,0,.45);
-        --header-bg:linear-gradient(160deg,#0a4a33,#06392b 60%,#052b20);
+        --input:#0d1726; --shadow:0 10px 30px rgba(0,0,0,.45);
+        --header-bg:linear-gradient(160deg,#103c63,#0a2547 60%,#061a33);
       }
       [data-theme="light"]{
         color-scheme:light;
-        --bg:#eef3ef; --bg-2:#e6eee8; --surface:#ffffff; --surface-2:#f2f7f3; --surface-3:#e7f0e9;
-        --line:#cfddd2; --line-soft:#dde8de;
-        --text:#12241b; --text-2:#43584c; --text-3:#71857a;
+        --accent:#2f6db3; --accent-2:#1f5fa8; --accent-soft:rgba(47,109,179,.12);
+        --bg:#edf1f6; --bg-2:#e3eaf1; --surface:#ffffff; --surface-2:#f2f6fa; --surface-3:#e4ecf4;
+        --line:#c3d2e0; --line-soft:#d9e3ec;
+        --text:#122539; --text-2:#41586e; --text-3:#6d8296;
         --ok:#178a4c; --warn:#9a7408; --bad:#c23a2c;
-        --input:#ffffff; --shadow:0 10px 26px rgba(9,50,35,.12);
-        --header-bg:linear-gradient(160deg,#0c5a3e,#06392b 65%,#052b20);
+        --input:#ffffff; --shadow:0 10px 26px rgba(10,37,71,.12);
+        --header-bg:linear-gradient(160deg,#103c63,#0a2547 65%,#061a33);
       }
       *{box-sizing:border-box}
       html{-webkit-text-size-adjust:100%}
@@ -50,18 +51,18 @@
       button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
       button{font-family:inherit;cursor:pointer}
       input,select,textarea{font-family:inherit;font-size:1rem;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:10px;padding:.5rem .7rem;width:100%}
-      input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+      input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
       label{font-size:.86rem;font-weight:600;color:var(--text-2);display:block;margin-bottom:.3rem}
       .wrap{max-width:1060px;margin:0 auto;padding:0 16px 90px}
 
       /* ---------- Header ---------- */
-      header.top{background:var(--header-bg);color:#f4ecd2;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:40}
+      header.top{background:var(--header-bg);color:#eaf1f8;border-bottom:3px solid var(--accent);position:sticky;top:0;z-index:40}
       .top-in{max-width:1060px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
       .brand{display:flex;align-items:center;gap:12px;min-width:0}
-      .brand-mark{width:44px;height:44px;flex:none;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;background:rgba(201,162,39,.12)}
+      .brand-mark{width:44px;height:44px;flex:none;border:2px solid var(--accent);border-radius:12px;display:grid;place-items:center;background:rgba(110,168,216,.14)}
       .brand-mark svg{width:26px;height:26px}
       .brand h1{font-size:1.22rem;margin:0;font-weight:700;color:#fff;line-height:1.3}
-      .brand p{margin:0;font-size:.8rem;color:#d8c98f}
+      .brand p{margin:0;font-size:.8rem;color:#a9c3de}
       .top-actions{margin-inline-start:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
       .conn-badge{font-size:.76rem;font-weight:700;padding:.32rem .65rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.08);display:inline-flex;align-items:center;gap:6px;min-height:2.25rem}
       .conn-badge .dot{width:8px;height:8px;border-radius:50%;background:#e8b93e;flex:none}
@@ -73,17 +74,17 @@
       nav.tabs{position:sticky;top:73px;z-index:39;background:var(--bg);border-bottom:1px solid var(--line-soft);padding:8px 0}
       .tabs-in{max-width:1060px;margin:0 auto;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap}
       .tab{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--text-2);border-radius:999px;padding:.42rem 1rem;font-weight:600;font-size:.92rem}
-      .tab.active{background:var(--emerald);border-color:var(--emerald);color:#fff}
-      [data-theme="dark"] .tab.active{background:var(--surface-3);border-color:var(--gold);color:var(--gold)}
+      .tab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+      [data-theme="dark"] .tab.active{background:var(--surface-3);border-color:var(--accent);color:var(--accent)}
 
       main{padding-top:18px}
       .view{display:none}
       .view.active{display:block}
       h2.sec{font-size:1.15rem;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
       h2.sec:first-child{margin-top:0}
-      h2.sec::before{content:"";width:5px;height:20px;border-radius:3px;background:var(--gold);flex:none}
+      h2.sec::before{content:"";width:5px;height:20px;border-radius:3px;background:var(--accent);flex:none}
       .muted{color:var(--text-2)} .small{font-size:.85rem} .tiny{font-size:.78rem}
-      .gold{color:var(--gold-2)} [data-theme="dark"] .gold{color:var(--gold)}
+      .gold{color:var(--accent-2)} [data-theme="dark"] .gold{color:var(--accent)}
 
       /* ---------- Cards & stats ---------- */
       .grid{display:grid;gap:12px}
@@ -95,17 +96,18 @@
       .stat .lbl{font-size:.84rem;color:var(--text-2);font-weight:600}
       .stat .sub{font-size:.78rem;color:var(--text-3)}
       .bar{height:10px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin-top:8px}
-      .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),#2f9e6e);border-radius:99px;transition:width .3s}
-      [data-theme="dark"] .bar>i{background:linear-gradient(90deg,#2f9e6e,var(--gold))}
+      .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#3f7fbf);border-radius:99px;transition:width .3s}
+      [data-theme="dark"] .bar>i{background:linear-gradient(90deg,#3f7fbf,var(--accent))}
       .progress-line{display:flex;justify-content:space-between;font-size:.8rem;color:var(--text-2);margin-top:4px}
 
       /* ---------- Buttons & chips ---------- */
       .btn{border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);padding:.5rem 1rem;font-weight:700;font-size:.92rem;display:inline-flex;align-items:center;gap:7px;justify-content:center}
-      .btn:hover{border-color:var(--gold)}
-      .btn.primary{background:var(--emerald);border-color:var(--emerald);color:#fff}
-      .btn.primary:hover{background:#0d6345}
-      .btn.goldb{background:var(--gold);border-color:var(--gold);color:#231a02}
-      .btn.goldb:hover{background:#d9b23a}
+      .btn:hover{border-color:var(--accent)}
+      .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+      .btn.primary:hover{background:#1d5a94}
+      .btn.goldb{background:var(--accent);border-color:var(--accent);color:#081c33}
+      [data-theme="light"] .btn.goldb{color:#fff}
+      .btn.goldb:hover{filter:brightness(1.12)}
       .btn.danger{background:transparent;border-color:var(--bad);color:var(--bad)}
       .btn.wa{background:#1faa55;border-color:#1faa55;color:#fff}
       .btn.sm{padding:.3rem .7rem;font-size:.84rem;min-height:2.1rem}
@@ -134,8 +136,8 @@
 
       /* ---------- Members / lists ---------- */
       .member-head{display:flex;gap:10px;align-items:flex-start}
-      .avatar{width:42px;height:42px;flex:none;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold);color:var(--gold-2);display:grid;place-items:center;font-weight:700;font-size:1.05rem}
-      [data-theme="dark"] .avatar{color:var(--gold)}
+      .avatar{width:42px;height:42px;flex:none;border-radius:50%;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-2);display:grid;place-items:center;font-weight:700;font-size:1.05rem}
+      [data-theme="dark"] .avatar{color:var(--accent)}
       .member-head .nm{font-weight:700;font-size:1.02rem}
       .kv{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:.88rem;color:var(--text-2)}
       .kv b{color:var(--text)}
@@ -156,32 +158,49 @@
       /* ---------- Admin / deploy ---------- */
       .steps{counter-reset:st;display:grid;gap:10px}
       .step{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:13px 14px}
-      .step .n{counter-increment:st;width:30px;height:30px;flex:none;border-radius:50%;background:var(--emerald);color:#fff;display:grid;place-items:center;font-weight:700}
+      .step .n{counter-increment:st;width:30px;height:30px;flex:none;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
       .step .n::before{content:counter(st)}
       .step .t{font-weight:700}
       .step .d{font-size:.88rem;color:var(--text-2)}
       code.inline{background:var(--surface-3);border:1px solid var(--line-soft);border-radius:6px;padding:.05rem .4rem;font-size:.85em;direction:ltr;display:inline-block}
-      pre.code{direction:ltr;text-align:left;background:#0a140f;color:#cfe8d8;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.8rem;line-height:1.6;overflow-x:auto;white-space:pre;margin:0}
+      pre.code{direction:ltr;text-align:left;background:#0a1420;color:#d3e2f2;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.8rem;line-height:1.6;overflow-x:auto;white-space:pre;margin:0}
       .form-grid{display:grid;gap:12px}
       @media(min-width:760px){.form-grid{grid-template-columns:1fr 1fr}}
-      .note{border:1px solid var(--gold);background:var(--gold-soft);border-radius:12px;padding:12px 14px;font-size:.9rem}
-      .note b{color:var(--gold-2)} [data-theme="dark"] .note b{color:var(--gold)}
+      .note{border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:.9rem}
+      .note b{color:var(--accent-2)} [data-theme="dark"] .note b{color:var(--accent)}
       .divider{height:1px;background:var(--line-soft);margin:18px 0}
 
       /* ---------- Lock screen ---------- */
       body.locked header.top, body.locked nav.tabs, body.locked .wrap{display:none}
       body.locked{overflow:hidden}
-      #lockScreen{position:fixed;inset:0;z-index:100;background:linear-gradient(165deg,#0a4a33,#06392b 55%,#041f16);display:flex;padding:18px;overflow-y:auto}
+      #lockScreen{position:fixed;inset:0;z-index:100;background:linear-gradient(165deg,#103c63,#0a2547 55%,#050f1e);display:flex;padding:18px;overflow-y:auto}
       .lock-card{margin:auto}
       #lockScreen.hidden{display:none}
-      .lock-card{background:var(--surface);border:1px solid var(--gold);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);max-width:420px;width:100%;padding:26px 22px;text-align:center}
-      .lock-card .mark{width:64px;height:64px;margin:0 auto 10px;border:2px solid var(--gold);border-radius:16px;display:grid;place-items:center;background:var(--gold-soft)}
+      .lock-card{background:var(--surface);border:1px solid var(--accent);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);max-width:420px;width:100%;padding:26px 22px;text-align:center}
+      .lock-card .mark{width:64px;height:64px;margin:0 auto 10px;border:2px solid var(--accent);border-radius:16px;display:grid;place-items:center;background:var(--accent-soft)}
       .lock-card .mark svg{width:34px;height:34px}
       .lock-card h2{margin:4px 0 2px;font-size:1.3rem}
       .lock-card p{margin:0 0 14px;color:var(--text-2);font-size:.9rem}
       .lock-card .btn{width:100%}
       .lock-err{color:var(--bad);font-size:.86rem;min-height:1.3em;margin-top:8px;font-weight:600}
       .lock-alt{margin-top:12px}
+
+      /* ---------- لوحة الرقم السري (PIN) ---------- */
+      .pin-dots{display:flex;gap:12px;justify-content:center;margin:16px 0 6px;direction:ltr}
+      .pin-dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--accent);background:transparent;transition:background .15s,transform .15s}
+      .pin-dots i.on{background:var(--accent);transform:scale(1.12)}
+      .pin-dots.shake{animation:pinShake .38s}
+      @keyframes pinShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+      .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:280px;margin:14px auto 4px;direction:ltr}
+      .pin-key{height:62px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-size:1.45rem;font-weight:700;display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:0}
+      .pin-key:active{background:var(--accent-soft);border-color:var(--accent)}
+      .pin-key.fn{font-size:.95rem;border-radius:16px;color:var(--text-2)}
+      .pin-key.fn:active{color:var(--text)}
+      .pin-action{margin-top:16px}
+      .pin-link{background:none;border:none;color:var(--accent-2);font-weight:700;font-size:.92rem;padding:.4rem .6rem;text-decoration:underline;text-underline-offset:3px}
+      [data-theme="dark"] .pin-link{color:var(--accent)}
+      .forgot-box{text-align:right;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:14px;margin-top:6px}
+      .forgot-box .btn{width:100%;margin-top:8px}
 
       /* ---------- Modal ---------- */
       .modal-bg{position:fixed;inset:0;z-index:90;background:rgba(2,12,8,.66);display:none;align-items:flex-end;justify-content:center;padding:0}
@@ -195,7 +214,7 @@
       .modal-actions .btn{flex:1}
 
       /* التنبيهات تظهر أعلى الشاشة (وليس أسفلها) حتى لا يحجبها شريط أدوات التطبيق السفلي */
-      #toast{position:fixed;top:calc(10px + env(safe-area-inset-top));bottom:auto;inset-inline-start:50%;transform:translateX(50%) translateY(-16px);background:var(--emerald-deep);color:#fff;border:1.5px solid var(--gold);padding:.75rem 1.15rem;border-radius:14px;font-weight:700;font-size:.95rem;line-height:1.55;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:92vw;width:max-content;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+      #toast{position:fixed;top:calc(10px + env(safe-area-inset-top));bottom:auto;inset-inline-start:50%;transform:translateX(50%) translateY(-16px);background:var(--brand-deep);color:#fff;border:1.5px solid var(--accent);padding:.75rem 1.15rem;border-radius:14px;font-weight:700;font-size:.95rem;line-height:1.55;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:92vw;width:max-content;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.5)}
       #toast.show{opacity:1;transform:translateX(50%) translateY(0)}
 
       /* صندوق حالة ربط Firebase: كبير وواضح ويبقى ظاهراً (ليس رسالة عابرة) */
@@ -216,35 +235,30 @@
     <div id="lockScreen">
       <div class="lock-card">
         <div class="mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="#c9a227"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7aa5d8" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6" fill="#7aa5d8"/></svg>
         </div>
         <h2>برنامج الجمعية</h2>
-        <p id="lockSub">هذه النسخة محمية بكلمة مرور.</p>
+        <p id="lockSub">هذه النسخة محمية برقم سري (PIN).</p>
 
-        <form id="setupForm" class="hidden" autocomplete="off">
-          <div style="text-align:right">
-            <label for="setupPass1">أنشئ كلمة مرور للبرنامج</label>
-            <input id="setupPass1" type="password" inputmode="numeric" placeholder="٤ أرقام على الأقل" />
+        <div id="pinArea">
+          <div class="pin-dots" id="lockDots" aria-hidden="true"></div>
+          <div class="pin-pad" id="lockPad"></div>
+          <div class="pin-action">
+            <button class="btn goldb" type="button" id="lockPinAction" disabled>فتح البرنامج</button>
           </div>
-          <div style="text-align:right;margin-top:10px">
-            <label for="setupPass2">أعد كتابة كلمة المرور</label>
-            <input id="setupPass2" type="password" inputmode="numeric" placeholder="نفس كلمة المرور" />
-          </div>
-          <div style="height:12px"></div>
-          <button class="btn goldb" type="submit">إنشاء كلمة المرور والدخول</button>
-          <p class="tiny muted" style="margin-top:10px">أول تشغيل: اختر كلمة مرور وافتكرها كويس — هتحتاجها كل مرة تفتح البرنامج، وتقدر تغيّرها بعدين من صفحة الإدارة. وبعد ما تربط Firebase من صفحة الإدارة، كلمة المرور والبيانات نفسها هتتزامن وتفتح بيها من أي جهاز، والدخول بجوجل الأدمن هيبقى بديلاً عنها.</p>
-        </form>
-
-        <form id="unlockForm" class="hidden" autocomplete="off">
-          <div style="text-align:right">
-            <label for="unlockPass">كلمة المرور</label>
-            <input id="unlockPass" type="password" inputmode="numeric" placeholder="اكتب كلمة المرور" />
-          </div>
-          <div style="height:12px"></div>
-          <button class="btn goldb" type="submit">فتح البرنامج</button>
-        </form>
+          <button class="pin-link hidden" type="button" id="pinRestartLink">البدء من جديد</button>
+          <p class="tiny muted" id="pinSetupNote" style="margin-top:10px">أول تشغيل: اختر رقماً سرياً من ٤ لـ ٦ أرقام وافتكره كويس — هتحتاجه كل مرة تفتح البرنامج، وتقدر تغيّره بعدين من صفحة الإدارة. وبعد ما تربط Firebase، الرقم السري والبيانات نفسها هتتزامن وتفتح بيها من أي جهاز، والدخول بجوجل الأدمن هيبقى بديلاً عنها وطريقتك لاستعادته لو نسيته.</p>
+        </div>
 
         <div class="lock-err" id="lockErr"></div>
+
+        <button class="pin-link hidden" type="button" id="forgotLink">نسيت الرقم السري؟</button>
+        <div class="forgot-box hidden" id="forgotPanel">
+          <b>استعادة الدخول</b>
+          <p class="small muted" style="margin:6px 0 0">الرقم السري محفوظ كتجزئة مشفّرة ومحدش يقدر يطلّعه أو يعرضه. طريقة الاستعادة الوحيدة: ادخل بحساب جوجل الأدمن (الزر اللي تحت) — هيفتح لك البرنامج فوراً، وبعدين من صفحة «الإدارة والنشر» هتلاقي زر «تعيين رقم سري جديد» يخليك تعمل رقماً جديداً من غير ما تحتاج القديم.</p>
+          <p class="small muted" style="margin:6px 0 0" id="forgotNoFb">لو لسه ما ربطتش Firebase على الجهاز ده، مفيش استعادة من غير جوجل — جرّب تفتكر الرقم، أو افتح البرنامج من جهاز ربطت عليه Firebase قبل كده وسجّلت دخول الأدمن.</p>
+          <button class="btn" type="button" id="forgotBackBtn">رجوع لشاشة الرقم السري</button>
+        </div>
 
         <div class="lock-alt" id="lockGoogleWrap">
           <div class="small muted" style="margin-bottom:8px">إدارة البرنامج مربوطة بجيميل الأدمن: <b class="ltr" style="display:inline-block" id="lockAdminEmail">aymanelshorbagi@gmail.com</b></div>
@@ -259,7 +273,7 @@
       <div class="top-in">
         <div class="brand">
           <div class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.7"><circle cx="9" cy="9" r="5.2"/><path d="M13.2 13.2 20 20"/><path d="M6.4 9h5.2M9 6.4v5.2" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7aa5d8" stroke-width="1.7"><circle cx="9" cy="9" r="5.2"/><path d="M13.2 13.2 20 20"/><path d="M6.4 9h5.2M9 6.4v5.2" stroke-linecap="round"/></svg>
           </div>
           <div>
             <h1>برنامج الجمعية</h1>
@@ -381,7 +395,7 @@
         <!-- ============ الإدارة والنشر ============ -->
         <section class="view" id="view-admin">
           <h2 class="sec">حساب الأدمن (جوجل)</h2>
-          <p class="tiny muted" style="margin:-4px 0 12px">نسخة الملف الشغالة دلوقتي: <b>v5</b> — لو الرقم ده على الموقع اللايف مختلف، يبقى الملف الجديد لسه ما اترفعش والموقع شغال بنسخة قديمة.</p>
+          <p class="tiny muted" style="margin:-4px 0 12px">نسخة الملف الشغالة دلوقتي: <b>v6</b> — لو الرقم ده على الموقع اللايف مختلف، يبقى الملف الجديد لسه ما اترفعش والموقع شغال بنسخة قديمة.</p>
           <div class="card">
             <div id="adminAuthBox"></div>
             <div class="divider"></div>
@@ -401,7 +415,7 @@
           <div class="card">
             <p class="small muted" style="margin-top:0">إعدادات مشروع Firebase بتاعك هنا (من Firebase Console ← Project settings ← Your apps ← Web app). بعد الحفظ والتسجيل بحساب الأدمن، البيانات هتتزامن على Firestore وتفتح من أي جهاز.</p>
 
-            <div style="background:var(--surface-2);border:1.5px solid var(--gold);border-radius:12px;padding:14px;margin-bottom:16px">
+            <div style="background:var(--surface-2);border:1.5px solid var(--accent);border-radius:12px;padding:14px;margin-bottom:16px">
               <label for="fbPaste" style="font-size:.95rem;color:var(--text)">الأسهل: الصق كود الإعدادات كاملاً هنا — مرة واحدة</label>
               <p class="small muted" style="margin:0 0 10px">في صفحة Firebase دوس زر النسخ اللي جنب الكود الأخضر (المربعين اللي فوق بعض) عشان تنسخ الكود كله، وبعدين الصقه هنا. البرنامج هيستخرج القيم الست لوحده ويملى الخانات اللي تحت — مش لازم تنقل خانة خانة.</p>
               <textarea id="fbPaste" class="ltr" rows="8" dir="ltr" spellcheck="false" placeholder="الصق الكود هنا، شكله كده:&#10;const firebaseConfig = {&#10;  apiKey: &quot;AIza…&quot;,&#10;  authDomain: &quot;your-project.firebaseapp.com&quot;,&#10;  projectId: &quot;your-project&quot;,&#10;  storageBucket: &quot;your-project.appspot.com&quot;,&#10;  messagingSenderId: &quot;123456789&quot;,&#10;  appId: &quot;1:123456:web:abcd…&quot;&#10;};" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.6;direction:ltr;text-align:left"></textarea>
@@ -436,16 +450,29 @@
             <p class="small" id="remoteCheckResult" style="margin:10px 0 0;min-height:1.4em;font-weight:600"></p>
           </div>
 
-          <h2 class="sec">كلمة مرور البرنامج</h2>
+          <h2 class="sec">الرقم السري (PIN) والقفل التلقائي</h2>
           <div class="card">
+            <div class="row-actions" style="margin-top:0">
+              <button class="btn primary" id="changePinBtn" type="button">تغيير الرقم السري</button>
+              <button class="btn goldb hidden" id="resetPinGoogleBtn" type="button">تعيين رقم سري جديد (دخلت بجوجل الأدمن)</button>
+            </div>
+            <p class="tiny muted" style="margin:8px 0 0">زر «تعيين رقم سري جديد» بيظهر بس لما تكون داخل بحساب جوجل الأدمن — دي طريقة استعادة الرقم السري لو نسيته: ادخل بجوجل من شاشة القفل، وبعدين عيّن رقماً جديداً من هنا من غير ما تحتاج القديم.</p>
+            <div class="divider"></div>
             <div class="form-grid">
-              <div><label for="curPass">كلمة المرور الحالية</label><input id="curPass" type="password" inputmode="numeric" autocomplete="off" /></div>
-              <div><label for="newPass">كلمة المرور الجديدة</label><input id="newPass" type="password" inputmode="numeric" autocomplete="off" /></div>
+              <div>
+                <label for="autoLockSelect">القفل التلقائي</label>
+                <select id="autoLockSelect">
+                  <option value="0">فوراً عند الخروج من التطبيق أو سكون الشاشة</option>
+                  <option value="1">بعد دقيقة واحدة بدون استخدام</option>
+                  <option value="5">بعد ٥ دقائق بدون استخدام</option>
+                  <option value="10">بعد ١٠ دقائق بدون استخدام</option>
+                  <option value="30">بعد ٣٠ دقيقة بدون استخدام</option>
+                  <option value="-1">إيقاف القفل التلقائي</option>
+                </select>
+                <p class="tiny muted" style="margin:6px 0 0">البرنامج بيقفل نفسه تلقائياً بعد المدة دي من عدم الاستخدام، أو لو خرجت من التطبيق/الشاشة نامت ورجعت بعد ما المدة عدّت — وهتحتاج الرقم السري أو دخول جوجل الأدمن عشان تفتح تاني.</p>
+              </div>
             </div>
-            <div class="row-actions">
-              <button class="btn primary" id="changePassBtn" type="button">تغيير كلمة المرور</button>
-            </div>
-            <p class="tiny muted" style="margin:10px 0 0">كلمة المرور محفوظة كتجزئة (Hash) وليست نصاً صريحاً، وتتزامن مع باقي البيانات على Firestore بعد ربط Firebase ودخول الأدمن — فتفتح بيها من أي جهاز. الحماية الأساسية للبيانات على الإنترنت هي تسجيل دخول جوجل + قواعد Firestore اللي تحت؛ متشاركش كلمة المرور مع حد.</p>
+            <p class="tiny muted" style="margin:10px 0 0">الرقم السري محفوظ كتجزئة (Hash) وليس نصاً صريحاً، ويتزامن مع باقي البيانات على Firestore بعد ربط Firebase ودخول الأدمن — فتفتح بيه من أي جهاز. الحماية الأساسية للبيانات على الإنترنت هي تسجيل دخول جوجل + قواعد Firestore اللي تحت؛ متشاركش الرقم السري مع حد.</p>
           </div>
 
           <h2 class="sec">خطوات النشر (GitHub ← Cloudflare ← Firebase)</h2>
@@ -453,11 +480,11 @@
             <div class="step"><div class="n"></div><div><div class="t">١) أنشئ مشروع Firebase</div><div class="d">من <span class="inline code">console.firebase.google.com</span> أنشئ مشروعاً جديداً، ثم من Build ← Authentication فعّل <b>Google</b> كطريقة دخول، ومن Build ← Firestore Database أنشئ قاعدة البيانات.</div></div></div>
             <div class="step"><div class="n"></div><div><div class="t">٢) سجّل تطبيق ويب والصق إعداداته هنا</div><div class="d">من إعدادات المشروع ← Your apps ← أيقونة الويب <span class="inline code">&lt;/&gt;</span> سجّل التطبيق، وبعدين انسخ كود <span class="inline code">firebaseConfig</span> كاملاً مرة واحدة (بزر النسخ اللي جنب الكود) والصقه في خانة «الصق كود الإعدادات كاملاً» في قسم «ربط Firebase» فوق — البرنامج هيملأ الخانات الست لوحده — ثم دوس «استخراج الإعدادات» وبعدها «حفظ الإعدادات والاتصال»، وسجّل دخول بحساب جوجل الأدمن (<span id="adminEmailEcho1"></span>).</div></div></div>
             <div class="step"><div class="n"></div><div><div class="t">٣) انشر قواعد Firestore</div><div class="d">من Firestore Database ← تبويب Rules، امسح الموجود والصق القواعد الجاهزة اللي تحت (فيها بريد الأدمن بتاعك) واضغط Publish. من غير الخطوة دي محدش — ولا حتى أنت — هيقدر يقرأ أو يكتب البيانات.</div></div></div>
-            <div class="step"><div class="n"></div><div><div class="t">٤) حمّل ملف البرنامج من هنا</div><div class="d">زرار «تحميل ملف index.html» اللي تحت بيولّد نسخة ملف واحد من البرنامج ده بنفس إعدادات Firebase وكلمة المرور والبيانات الحالية مضمّنة فيه — ده الملف اللي هترفعه.</div></div></div>
+            <div class="step"><div class="n"></div><div><div class="t">٤) حمّل ملف البرنامج من هنا</div><div class="d">زرار «تحميل ملف index.html» اللي تحت بيولّد نسخة ملف واحد من البرنامج ده بنفس إعدادات Firebase والرقم السري والبيانات الحالية مضمّنة فيه — ده الملف اللي هترفعه.</div></div></div>
             <div class="step"><div class="n"></div><div><div class="t">٥) ارفع على GitHub</div><div class="d">أنشئ مستودعاً (Repository) جديداً على <span class="inline code">github.com</span> وارفع فيه ملف <span class="inline code">index.html</span> بس — مش محتاج أي ملفات تانية.</div></div></div>
             <div class="step"><div class="n"></div><div><div class="t">٦) انشر على Cloudflare Pages</div><div class="d">من <span class="inline code">dash.cloudflare.com</span> ← Workers &amp; Pages ← Create ← Pages ← Connect to Git واختار المستودع. مفيش Build command، وخانة الإخراج فاضية (الملف في الجذر). هيديك رابط زي <span class="inline code">your-app.pages.dev</span>.</div></div></div>
             <div class="step"><div class="n"></div><div><div class="t">٧) اسمح لنطاق موقعك في Firebase</div><div class="d">ارجع لـ Firebase ← Authentication ← Settings ← Authorized domains وأضف نطاق Cloudflare بتاعك (مثلاً <span class="inline code">your-app.pages.dev</span>) — من غيره تسجيل دخول جوجل هيترفض على الموقع المنشور.</div></div></div>
-            <div class="step"><div class="n"></div><div><div class="t">٨) جرّب طلباً كاملاً</div><div class="d">افتح الرابط المنشور، ادخل بكلمة المرور، سجّل دخول بجوجل من صفحة الإدارة، ضيف عضو تجريبي وسجّل له دفعة، ثم افتح نفس الرابط من جهاز تاني وتأكد إن البيانات ظهرت — كده المزامنة شغالة.</div></div></div>
+            <div class="step"><div class="n"></div><div><div class="t">٨) جرّب طلباً كاملاً</div><div class="d">افتح الرابط المنشور، ادخل بالرقم السري، سجّل دخول بجوجل من صفحة الإدارة، ضيف عضو تجريبي وسجّل له دفعة، ثم افتح نفس الرابط من جهاز تاني وتأكد إن البيانات ظهرت — كده المزامنة شغالة.</div></div></div>
           </div>
 
           <h2 class="sec">قواعد Firestore الجاهزة (انسخ والصق)</h2>
@@ -470,7 +497,7 @@
 
           <h2 class="sec">تحميل الملف والنسخ الاحتياطي</h2>
           <div class="card">
-            <div class="note" style="margin-bottom:12px"><b>مهم:</b> حمّل الملف <b>بعد</b> ما تحفظ إعدادات Firebase وتسجّل دخول الأدمن هنا، عشان النسخة المحمّلة تطلع بالإعدادات وكلمة المرور والبيانات مضمّنة فيها وجاهزة للرفع مباشرة.</div>
+            <div class="note" style="margin-bottom:12px"><b>مهم:</b> حمّل الملف <b>بعد</b> ما تحفظ إعدادات Firebase وتسجّل دخول الأدمن هنا، عشان النسخة المحمّلة تطلع بالإعدادات والرقم السري والبيانات مضمّنة فيها وجاهزة للرفع مباشرة.</div>
             <div class="row-actions" style="margin-top:0">
               <button class="btn goldb" id="downloadBtn" type="button">⬇ تحميل ملف index.html جاهز للرفع</button>
               <button class="btn" id="exportBtn" type="button">تصدير نسخة احتياطية (JSON)</button>
@@ -560,6 +587,21 @@
       </div>
     </div>
 
+    <!-- ============ مودال الرقم السري ============ -->
+    <div class="modal-bg" id="pinModal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle" style="max-width:440px">
+        <h3 id="pinModalTitle">تغيير الرقم السري</h3>
+        <div class="sub" id="pinModalSub">اكتب الرقم السري الحالي الأول.</div>
+        <div class="pin-dots" id="pinDots" aria-hidden="true"></div>
+        <div class="pin-pad" id="pinPad"></div>
+        <div class="lock-err" id="pinErr"></div>
+        <div class="modal-actions">
+          <button class="btn primary" id="pinActionBtn" type="button" disabled>متابعة</button>
+          <button class="btn" data-close="pinModal" type="button">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
     <div id="toast" role="status"></div>
 
     <script>
@@ -572,7 +614,7 @@
        - بدون Firebase: البيانات على هذا الجهاز فقط (localStorage)
        ===================================================================== */
 
-    var APP_BUILD = 'v5';   // رقم نسخة الملف — بيظهر في أول صفحة الإدارة عشان التأكد إن الموقع اللايف شغال بأحدث ملف
+    var APP_BUILD = 'v6';   // رقم نسخة الملف — بيظهر في أول صفحة الإدارة عشان التأكد إن الموقع اللايف شغال بأحدث ملف
     var LS_STATE = 'gameya_deploy_state_v1';
     var LS_STATE_TS = 'gameya_deploy_state_ts_v1';
     var LS_FB    = 'gameya_deploy_fbconfig_v1';
@@ -583,7 +625,7 @@
     function defaultState(){
       return {
         settings: { shareValue: 10000, totalShares: 10, duration: 10,
-                    passwordHash: '', adminEmail: DEFAULT_ADMIN_EMAIL },
+                    passwordHash: '', adminEmail: DEFAULT_ADMIN_EMAIL, autoLockMinutes: 5 },
         members: [],   // {id,name,phone,shares,payoutMonth}
         payments: [],  // {id,memberId,month,amount,date}
         payouts: []    // {month, paidAt}
@@ -604,6 +646,9 @@
     var lastPushError = '';    // آخر خطأ رفع (يُعرض للمستخدم)
     var pushRetryCount = 0, pushRetryTimer = null;
     var unlocked = false;
+    var googleUnlocked = false;   // الدخول الحالي تم بحساب جوجل الأدمن (يُفعّل إعادة تعيين الرقم السري)
+    var lastActivityAt = Date.now();   // آخر نشاط — أساس القفل التلقائي عند الخمول
+    var hiddenAt = 0;                  // وقت إخفاء التطبيق/سكون الشاشة — أساس القفل عند الرجوع
     var editingMemberId = null, payContext = null, stmtMemberId = null, confirmCb = null;
 
     /* ---------------- أدوات عامة ---------------- */
@@ -687,6 +732,8 @@
         if (typeof raw.settings.passwordHash === 'string') d.settings.passwordHash = raw.settings.passwordHash;
         if (typeof raw.settings.adminEmail === 'string' && raw.settings.adminEmail)
           d.settings.adminEmail = raw.settings.adminEmail;
+        var alm = +raw.settings.autoLockMinutes;
+        if ([-1, 0, 1, 5, 10, 30].indexOf(alm) > -1) d.settings.autoLockMinutes = alm;
       }
       if (Array.isArray(raw.members)) d.members = raw.members.filter(function(m){
         return m && m.id && m.name; }).map(function(m){
@@ -775,7 +822,7 @@
       var code = err && err.code ? err.code : '';
       lastPushError = (code ? '[' + code + '] ' : '') + (err && err.message ? err.message : 'خطأ غير معروف');
       fbInitError = 'حفظ البيانات على Firestore فشل: ' + lastPushError +
-        ' — ملحوظة: قاعدة Firestore المنشورة لمسار gameya/state (قراءة وكتابة لإيميل الأدمن فقط) صحيحة ومطابقة لمسار الكتابة في البرنامج، فمتغيّرهاش. اتأكد بدلاً من كده من: (١) إن الكونسول اللي فاتحه على نفس المشروع اللي البرنامج متصل بيه: «' + (fbCfg && fbCfg.projectId ? fbCfg.projectId : '') + '» — البيانات بتظهر في Firestore Database ← Data ← مجموعة gameya ← مستند state. (٢) إن الموقع اللايف شغال بأحدث نسخة ملف (رقم النسخة v5 مكتوب في أول صفحة الإدارة هنا). (٣) إن دخولك بحساب الأدمن نفسه واتصال الإنترنت شغال. وبعدين دوس «رفع البيانات إلى Firestore الآن».';
+        ' — ملحوظة: قاعدة Firestore المنشورة لمسار gameya/state (قراءة وكتابة لإيميل الأدمن فقط) صحيحة ومطابقة لمسار الكتابة في البرنامج، فمتغيّرهاش. اتأكد بدلاً من كده من: (١) إن الكونسول اللي فاتحه على نفس المشروع اللي البرنامج متصل بيه: «' + (fbCfg && fbCfg.projectId ? fbCfg.projectId : '') + '» — البيانات بتظهر في Firestore Database ← Data ← مجموعة gameya ← مستند state. (٢) إن الموقع اللايف شغال بأحدث نسخة ملف (رقم النسخة v6 مكتوب في أول صفحة الإدارة هنا). (٣) إن دخولك بحساب الأدمن نفسه واتصال الإنترنت شغال. وبعدين دوس «رفع البيانات إلى Firestore الآن».';
       updateConnBadge(); renderFbStatus();
       toast('البيانات اتحفظت على الجهاز بس ما وصلتش Firestore — شوف «حالة الربط» في صفحة الإدارة');
       /* إعادة محاولة تلقائية بتراجع تدريجي */
@@ -886,7 +933,8 @@
           if (sessionStorage.getItem(SS_UNLOCK) !== '1'){
             sessionStorage.setItem(SS_UNLOCK, '1');
           }
-          unlocked = true; hideLock();
+          googleUnlocked = true;
+          unlocked = true; lastActivityAt = Date.now(); hideLock();
           subscribeRemote();
         } else if (fbUser && !isAdminUser()){
           toast('هذا الحساب ليس حساب الأدمن — تم تسجيل الخروج');
@@ -996,28 +1044,153 @@
       txt.textContent = 'Firebase جاهز — بانتظار دخول الأدمن';
     }
 
-    /* ---------------- القفل وكلمة المرور ---------------- */
+    /* ---------------- القفل والرقم السري (PIN) ---------------- */
+    var PIN_MIN = 4, PIN_MAX = 6;
+    /* محرك لوحة PIN قابل لإعادة الاستخدام: نقاط + لوحة أرقام + زر إجراء.
+       onSubmit(buffer) بترجع Promise — resolve(true) نجاح فيتفرّغ البافر،
+       وresolve(false) فشل فتهتز النقاط ويتفرّغ البافر */
+    function makePinPad(dotsId, padId, actionId, onSubmit){
+      var pad = { buf: '', busy: false };
+      var dotsEl = $(dotsId), padEl = $(padId), actEl = $(actionId);
+      function renderDots(){
+        var html = '';
+        for (var i = 0; i < PIN_MAX; i++) html += '<i class="' + (i < pad.buf.length ? 'on' : '') + '"></i>';
+        dotsEl.innerHTML = html;
+        actEl.disabled = pad.busy || pad.buf.length < PIN_MIN;
+      }
+      pad.setLabel = function(t){ actEl.textContent = t; };
+      pad.clear = function(){ pad.buf = ''; renderDots(); };
+      pad.shake = function(){
+        dotsEl.classList.remove('shake'); void dotsEl.offsetWidth; dotsEl.classList.add('shake');
+      };
+      pad.press = function(k){
+        if (pad.busy) return;
+        if (k === 'clr'){ pad.buf = ''; }
+        else if (k === 'del'){ pad.buf = pad.buf.slice(0, -1); }
+        else if (/^[0-9]$/.test(k) && pad.buf.length < PIN_MAX){ pad.buf += k; }
+        renderDots();
+      };
+      pad.submit = function(){
+        if (pad.busy || pad.buf.length < PIN_MIN) return;
+        pad.busy = true; renderDots();
+        var val = pad.buf;
+        Promise.resolve(onSubmit(val)).then(function(ok){
+          pad.busy = false;
+          if (ok){ pad.buf = ''; } else { pad.shake(); pad.buf = ''; }
+          renderDots();
+        });
+      };
+      var keys = ['1','2','3','4','5','6','7','8','9','clr','0','del'];
+      padEl.innerHTML = keys.map(function(k){
+        if (k === 'clr') return '<button type="button" class="pin-key fn" data-k="clr">مسح</button>';
+        if (k === 'del') return '<button type="button" class="pin-key fn" data-k="del" aria-label="حذف آخر رقم">⌫</button>';
+        return '<button type="button" class="pin-key" data-k="' + k + '">' + k + '</button>';
+      }).join('');
+      padEl.addEventListener('click', function(ev){
+        var b = ev.target.closest('[data-k]'); if (!b) return;
+        pad.press(b.dataset.k);
+      });
+      actEl.addEventListener('click', function(){ pad.submit(); });
+      renderDots();
+      return pad;
+    }
+    /* دعم لوحة مفاتيح الحاسوب: الأرقام والحذف والإدخال بتروح للوحة الظاهرة */
+    document.addEventListener('keydown', function(ev){
+      var target = null;
+      if (!$('lockScreen').classList.contains('hidden')) target = lockPad;
+      else if ($('pinModal').classList.contains('open')) target = modalPad;
+      if (!target) return;
+      if (/^[0-9]$/.test(ev.key)){ target.press(ev.key); ev.preventDefault(); }
+      else if (ev.key === 'Backspace'){ target.press('del'); ev.preventDefault(); }
+      else if (ev.key === 'Enter'){ target.submit(); ev.preventDefault(); }
+    });
+
+    /* خطوات شاشة القفل: unlock | setup1 | setup2 */
+    var lockStep = 'unlock', lockTempPin = '';
+    var lockPad = null, modalPad = null;
+    function setLockStep(step){
+      lockStep = step;
+      if (lockPad) lockPad.clear();
+      $('lockErr').textContent = '';
+      $('pinRestartLink').classList.toggle('hidden', step !== 'setup2');
+      if (step === 'unlock'){
+        $('lockSub').textContent = 'اكتب الرقم السري لفتح البرنامج — أو ادخل بحساب جوجل الأدمن.';
+        lockPad.setLabel('فتح البرنامج');
+      } else if (step === 'setup1'){
+        $('lockSub').textContent = 'أول تشغيل: اختر رقماً سرياً (PIN) من ٤ لـ ٦ أرقام يحمي البرنامج.';
+        lockPad.setLabel('متابعة');
+      } else {
+        $('lockSub').textContent = 'أعد كتابة نفس الرقم السري للتأكيد.';
+        lockPad.setLabel('إنشاء الرقم السري والدخول');
+      }
+    }
+    function unlockSuccess(msg){
+      try { sessionStorage.setItem(SS_UNLOCK, '1'); } catch(e){}
+      unlocked = true; lastActivityAt = Date.now(); hideLock();
+      if (msg) toast(msg);
+      renderAll(); renderAdmin();
+    }
+    function lockPinSubmit(val){
+      if (lockStep === 'setup1'){
+        lockTempPin = val; setLockStep('setup2');
+        return Promise.resolve(true);
+      }
+      if (lockStep === 'setup2'){
+        if (val !== lockTempPin){
+          $('lockErr').textContent = 'الرقمان غير متطابقين — ابدأ من جديد.';
+          lockTempPin = ''; setLockStep('setup1');
+          return Promise.resolve(false);
+        }
+        return hashPassword(val).then(function(h){
+          S.settings.passwordHash = h; save(); flushPush();
+          lockTempPin = '';
+          unlockSuccess('تم إنشاء الرقم السري — أهلاً بك');
+          return true;
+        });
+      }
+      return hashPassword(val).then(function(h){
+        if (h === S.settings.passwordHash){ unlockSuccess(''); return true; }
+        $('lockErr').textContent = 'الرقم السري غير صحيح — حاول مرة أخرى، أو دوس «نسيت الرقم السري؟» تحت.';
+        return false;
+      });
+    }
     function showLock(){
       document.body.classList.add('locked');
       var ls = $('lockScreen'); ls.classList.remove('hidden');
       var hasPw = !!S.settings.passwordHash;
-      $('setupForm').classList.toggle('hidden', hasPw);
-      $('unlockForm').classList.toggle('hidden', !hasPw);
-      $('lockSub').textContent = hasPw ? 'اكتب كلمة المرور لفتح البرنامج — أو ادخل بحساب جوجل الأدمن.'
-        : 'أول تشغيل: أنشئ كلمة مرور تحمي البرنامج.';
+      $('pinSetupNote').classList.toggle('hidden', hasPw);
+      $('forgotLink').classList.toggle('hidden', !hasPw);
+      $('forgotPanel').classList.add('hidden');
+      $('pinArea').classList.remove('hidden');
+      $('lockGoogleWrap').classList.remove('hidden');
+      setLockStep(hasPw ? 'unlock' : 'setup1');
       var lae = $('lockAdminEmail'); if (lae) lae.textContent = S.settings.adminEmail || DEFAULT_ADMIN_EMAIL;
       var hint = $('lockGoogleHint');
-      if (hint) hint.textContent = (fbCfg && fbAuth)
-        ? 'Firebase مربوط: دخول الأدمن بجوجل يفتح البرنامج ويزامن البيانات فوراً.'
-        : 'لسه ما ربطتش Firebase؟ ادخل بكلمة المرور أول مرة، ثم من صفحة «الإدارة والنشر» الصق إعدادات Firebase — بعدها زر جوجل ده هيفتح لك البرنامج من أي جهاز.';
+      if (hint) hint.textContent = (fbUser && isAdminUser())
+        ? 'أنت مسجّل أصلاً بحساب الأدمن — دوس الزر وهيفتح فوراً من غير نافذة.'
+        : (fbCfg && fbAuth)
+          ? 'Firebase مربوط: دخول الأدمن بجوجل يفتح البرنامج ويزامن البيانات فوراً — ودي كمان طريقة استعادة الدخول لو نسيت الرقم السري.'
+          : 'لسه ما ربطتش Firebase؟ ادخل بالرقم السري أول مرة، ثم من صفحة «الإدارة والنشر» الصق إعدادات Firebase — بعدها زر جوجل ده هيفتح لك البرنامج من أي جهاز.';
+      var gb = $('lockGoogleBtn');
+      if (gb) gb.textContent = (fbUser && isAdminUser()) ? 'فتح بحساب جوجل المسجّل (الأدمن)' : 'الدخول بحساب جوجل (الأدمن)';
       $('lockErr').textContent = '';
-      setTimeout(function(){ var i = $(hasPw ? 'unlockPass' : 'setupPass1'); if (i) i.focus(); }, 60);
     }
     function hideLock(){ document.body.classList.remove('locked'); $('lockScreen').classList.add('hidden'); }
-    function lockNow(){
+    function lockNow(auto){
+      if (!unlocked && !$('lockScreen').classList.contains('hidden')) return;
       unlocked = false;
       try { sessionStorage.removeItem(SS_UNLOCK); } catch(e){}
       showLock();
+      if (auto) $('lockErr').textContent = 'تم قفل البرنامج تلقائياً — اكتب الرقم السري أو ادخل بجوجل الأدمن للمتابعة.';
+    }
+
+    /* ---------------- القفل التلقائي (خمول / سكون) ---------------- */
+    function autoLockMinutes(){ var v = +S.settings.autoLockMinutes; return isNaN(v) ? 5 : v; }
+    function checkAutoLock(){
+      if (!unlocked) return;
+      var mins = autoLockMinutes();
+      if (mins <= 0) return;   // متوقف، أو «فوراً» ودي بتتنفذ من حدث إخفاء التطبيق نفسه
+      if (Date.now() - lastActivityAt >= mins * 60000) lockNow(true);
     }
 
     /* ---------------- التنقل بين الأقسام ---------------- */
@@ -1463,7 +1636,7 @@
       }
       var box = $('adminAuthBox');
       if (!fbCfg){
-        box.innerHTML = '<p class="small muted" style="margin:0">Firebase غير مربوط بعد. الصق الإعدادات في القسم اللي تحت واحفظها، وبعدين هتقدر تسجّل دخول بجوجل من هنا. لحد كده البرنامج شغال محلياً على هذا الجهاز وكلمة المرور هي القفل.</p>';
+        box.innerHTML = '<p class="small muted" style="margin:0">Firebase غير مربوط بعد. الصق الإعدادات في القسم اللي تحت واحفظها، وبعدين هتقدر تسجّل دخول بجوجل من هنا. لحد كده البرنامج شغال محلياً على هذا الجهاز والرقم السري هو القفل.</p>';
       } else if (fbUser && isAdminUser()){
         box.innerHTML = '<p style="margin:0 0 8px"><span class="chip ok">مسجّل دخول كأدمن</span></p>' +
           '<div class="kv" style="margin-top:0"><span>الحساب: <b class="ltr" style="display:inline-block">' + esc(fbUser.email) + '</b></span><span>المزامنة: <b>' + (syncState === 'synced' ? 'تعمل — Firestore أكد استلام البيانات' : syncState === 'error' ? 'الرفع فاشل — البيانات على الجهاز بس' : 'جارٍ الاتصال/الرفع…') + '</b></span></div>' +
@@ -1474,8 +1647,63 @@
           '<div class="row-actions" style="margin-top:0"><button class="btn goldb" id="signInBtn" type="button">تسجيل الدخول بحساب جوجل الأدمن</button></div>';
         var si = $('signInBtn'); if (si) si.addEventListener('click', googleSignIn);
       }
+      var als = $('autoLockSelect');
+      if (als && document.activeElement !== als) als.value = String(autoLockMinutes());
+      var rpg = $('resetPinGoogleBtn');
+      if (rpg) rpg.classList.toggle('hidden', !(fbUser && isAdminUser()));
       renderFbStatus();
       updateConnBadge();
+    }
+
+    /* ---------------- تغيير / تعيين الرقم السري من الإدارة ---------------- */
+    var pinStep = 'current', pinTempNew = '';   // current | new | confirm
+    function setPinStep(step){
+      pinStep = step;
+      if (modalPad) modalPad.clear();
+      $('pinErr').textContent = '';
+      if (step === 'current'){
+        $('pinModalTitle').textContent = 'تغيير الرقم السري';
+        $('pinModalSub').textContent = 'اكتب الرقم السري الحالي الأول.';
+        modalPad.setLabel('متابعة');
+      } else if (step === 'new'){
+        $('pinModalSub').textContent = 'اكتب الرقم السري الجديد (من ٤ لـ ٦ أرقام).';
+        modalPad.setLabel('متابعة');
+      } else {
+        $('pinModalSub').textContent = 'أعد كتابة الرقم السري الجديد للتأكيد.';
+        modalPad.setLabel('حفظ الرقم السري الجديد');
+      }
+    }
+    function openPinModal(skipCurrent, title){
+      $('pinModalTitle').textContent = title || 'تغيير الرقم السري';
+      pinTempNew = '';
+      setPinStep(skipCurrent ? 'new' : 'current');
+      if (skipCurrent) $('pinModalTitle').textContent = title || 'تعيين رقم سري جديد';
+      $('pinModal').classList.add('open');
+    }
+    function modalPinSubmit(val){
+      if (pinStep === 'current'){
+        return hashPassword(val).then(function(h){
+          if (h === S.settings.passwordHash){ setPinStep('new'); return true; }
+          $('pinErr').textContent = 'الرقم السري الحالي غير صحيح.';
+          return false;
+        });
+      }
+      if (pinStep === 'new'){
+        pinTempNew = val; setPinStep('confirm');
+        return Promise.resolve(true);
+      }
+      if (val !== pinTempNew){
+        $('pinErr').textContent = 'الرقمان غير متطابقين — ابدأ الرقم الجديد من جديد.';
+        pinTempNew = ''; setPinStep('new');
+        return Promise.resolve(false);
+      }
+      return hashPassword(val).then(function(h){
+        S.settings.passwordHash = h; save(); flushPush();
+        pinTempNew = '';
+        $('pinModal').classList.remove('open');
+        toast('تم حفظ الرقم السري الجديد بنجاح');
+        return true;
+      });
     }
 
     /* ---------------- تحميل الملف الجاهز للرفع ---------------- */
@@ -1524,36 +1752,49 @@
       });
       $('lockBtn').addEventListener('click', lockNow);
       $('lockGoogleBtn').addEventListener('click', function(){
+        if (fbUser && isAdminUser()){ googleUnlocked = true; unlockSuccess('تم الفتح بحساب جوجل الأدمن'); return; }
         if (fbAuth){ googleSignIn(); }
         else {
-          $('lockErr').textContent = 'Firebase لسه مش مربوط: ادخل بكلمة المرور أول مرة، واربط Firebase من صفحة «الإدارة والنشر» — بعدها الدخول بجوجل هيشتغل من هنا.';
+          $('lockErr').textContent = 'Firebase لسه مش مربوط: ادخل بالرقم السري أول مرة، واربط Firebase من صفحة «الإدارة والنشر» — بعدها الدخول بجوجل هيشتغل من هنا.';
         }
       });
 
-      $('setupForm').addEventListener('submit', function(ev){
-        ev.preventDefault();
-        var p1 = $('setupPass1').value, p2 = $('setupPass2').value;
-        if (p1.length < 4){ $('lockErr').textContent = 'كلمة المرور لازم تكون ٤ أحرف/أرقام على الأقل.'; return; }
-        if (p1 !== p2){ $('lockErr').textContent = 'كلمتا المرور غير متطابقتين — أعد الكتابة.'; return; }
-        hashPassword(p1).then(function(h){
-          S.settings.passwordHash = h; save();
-          sessionStorage.setItem(SS_UNLOCK, '1'); unlocked = true; hideLock();
-          toast('تم إنشاء كلمة المرور — أهلاً بك');
-          renderAll();
-        });
+      /* لوحتا الرقم السري: شاشة القفل + مودال الإدارة */
+      lockPad = makePinPad('lockDots', 'lockPad', 'lockPinAction', lockPinSubmit);
+      modalPad = makePinPad('pinDots', 'pinPad', 'pinActionBtn', modalPinSubmit);
+      $('pinRestartLink').addEventListener('click', function(){ lockTempPin = ''; setLockStep('setup1'); });
+      $('forgotLink').addEventListener('click', function(){
+        $('forgotPanel').classList.remove('hidden');
+        $('pinArea').classList.add('hidden');
+        $('forgotLink').classList.add('hidden');
+        $('lockErr').textContent = '';
+        var fnf = $('forgotNoFb');
+        if (fnf) fnf.style.display = (fbCfg && fbAuth) ? 'none' : '';
       });
-      $('unlockForm').addEventListener('submit', function(ev){
-        ev.preventDefault();
-        var p = $('unlockPass').value;
-        hashPassword(p).then(function(h){
-          if (h === S.settings.passwordHash){
-            sessionStorage.setItem(SS_UNLOCK, '1'); unlocked = true; hideLock();
-            $('lockErr').textContent = ''; renderAll();
-          } else {
-            $('lockErr').textContent = 'كلمة المرور غير صحيحة — حاول مرة أخرى.';
-            $('unlockPass').value = '';
+      $('forgotBackBtn').addEventListener('click', function(){
+        $('forgotPanel').classList.add('hidden');
+        $('pinArea').classList.remove('hidden');
+        $('forgotLink').classList.toggle('hidden', !S.settings.passwordHash);
+        if (lockPad) lockPad.clear();
+      });
+
+      /* القفل التلقائي: أي نشاط يصفّر عدّاد الخمول، وفحص دوري كل ٢٠ ثانية */
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function(evt){
+        document.addEventListener(evt, function(){ lastActivityAt = Date.now(); }, { passive: true });
+      });
+      setInterval(checkAutoLock, 20000);
+      document.addEventListener('visibilitychange', function(){
+        if (document.visibilityState === 'hidden'){
+          hiddenAt = Date.now();
+          if (unlocked && autoLockMinutes() === 0) lockNow(true);
+        } else if (document.visibilityState === 'visible'){
+          if (unlocked && hiddenAt){
+            var mins = autoLockMinutes();
+            if (mins > 0 && Date.now() - hiddenAt >= mins * 60000) lockNow(true);
           }
-        });
+          hiddenAt = 0;
+          lastActivityAt = Date.now();
+        }
       });
 
       bindStepper('svInput', 'svMinus', 'svPlus', 'shareValue', 500, 500);
@@ -1707,17 +1948,18 @@
           setTimeout(function(){ location.reload(); }, 700);
         });
       });
-      $('changePassBtn').addEventListener('click', function(){
-        var cur = $('curPass').value, nw = $('newPass').value;
-        if (nw.length < 4){ toast('كلمة المرور الجديدة لازم تكون ٤ على الأقل'); return; }
-        hashPassword(cur).then(function(h){
-          if (h !== S.settings.passwordHash){ toast('كلمة المرور الحالية غير صحيحة'); return; }
-          return hashPassword(nw).then(function(nh){
-            S.settings.passwordHash = nh; save();
-            $('curPass').value = ''; $('newPass').value = '';
-            toast('تم تغيير كلمة المرور بنجاح');
-          });
-        });
+      $('changePinBtn').addEventListener('click', function(){ openPinModal(false); });
+      $('resetPinGoogleBtn').addEventListener('click', function(){
+        if (!(fbUser && isAdminUser())){ toast('زر إعادة التعيين ده بيشتغل بس وانت داخل بحساب جوجل الأدمن'); return; }
+        openPinModal(true, 'تعيين رقم سري جديد');
+      });
+      $('autoLockSelect').addEventListener('change', function(){
+        var v = +this.value;
+        if ([-1, 0, 1, 5, 10, 30].indexOf(v) < 0) v = 5;
+        S.settings.autoLockMinutes = v;
+        lastActivityAt = Date.now();
+        save(); flushPush();
+        toast(v < 0 ? 'تم إيقاف القفل التلقائي' : v === 0 ? 'القفل التلقائي: فوراً عند الخروج من التطبيق' : 'القفل التلقائي: بعد ' + v + ' دقيقة بدون استخدام');
       });
       $('copyRulesBtn').addEventListener('click', function(){
         var txt = rulesText();
@@ -1802,11 +2044,11 @@
         this.value = '';
       });
       $('resetBtn').addEventListener('click', function(){
-        askConfirm('تصفير كل البيانات', 'سيتم مسح كل الأعضاء والدفعات والقبضات نهائياً والرجوع للإعدادات الافتراضية (سهم 10,000 — 10 أسهم — 10 شهور) ومسح كلمة المرور. متأكد تماماً؟', function(){
+        askConfirm('تصفير كل البيانات', 'سيتم مسح كل الأعضاء والدفعات والقبضات نهائياً والرجوع للإعدادات الافتراضية (سهم 10,000 — 10 أسهم — 10 شهور) ومسح الرقم السري. متأكد تماماً؟', function(){
           var email = S.settings.adminEmail;
           S = defaultState(); S.settings.adminEmail = email;
           save(); draft = null; renderAll(); renderAdmin();
-          toast('تم التصفير — أعد تحميل الصفحة لإنشاء كلمة مرور جديدة');
+          toast('تم التصفير — أعد تحميل الصفحة لإنشاء رقم سري جديد');
           setTimeout(function(){ location.reload(); }, 900);
         });
       });

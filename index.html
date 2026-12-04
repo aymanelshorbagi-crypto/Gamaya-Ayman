@@ -387,7 +387,7 @@
 
         <!-- ============ جدول القبض ============ -->
         <section class="view" id="view-payouts">
-          <div class="note" style="margin-bottom:12px"><b>التحكم في شهور القبض:</b> من كارت كل شهر تقدر تحدد <b>تاريخ القبض</b>، وتنقل أي نصيب قبض لشهر تاني من القائمة اللي جنبه (النقل بيتم فوراً وبيتحدث في كل التبويبات)، وتبعت لصاحب القبض <b>رسالة القبض على واتساب</b> بمبلغ نصيب الشهر ده. العضو اللي قبضه <b>متقسم على شهرين</b> (من «تعديل» العضو ← «طريقة القبض») بيظهر في الشهرين، وكل نصيب بيتنقل ويتقبض لوحده — ولو عايز توقّف رسائل عضو أو تخصص له رسالة مختلفة، ده من «تعديل» العضو في تبويب «الأعضاء» أو من قسم «رسائل الواتساب» في صفحة الإدارة.</div>
+          <div class="note" style="margin-bottom:12px"><b>التحكم في شهور القبض:</b> من كارت كل شهر تقدر تحدد <b>تاريخ القبض</b>، وتنقل أي نصيب قبض لشهر تاني من القائمة اللي جنبه (النقل بيتم فوراً وبيتحدث في كل التبويبات)، وتبعت لصاحب القبض <b>رسالة القبض على واتساب</b> بصافي مبلغ نصيب الشهر ده — يعني القبض ناقص قسط نفس الشهر المتبقي عليه (مثال: قبض ٦٠ ألف وقسط ٢٠ ألف → الرسالة فيها ٤٠ ألف)، ولو دفع قسط الشهر ده خلاص بيوصله القبض كامل. العضو اللي قبضه <b>متقسم على شهرين</b> (من «تعديل» العضو ← «طريقة القبض») بيظهر في الشهرين، وكل نصيب بيتنقل ويتقبض لوحده — ولو عايز توقّف رسائل عضو أو تخصص له رسالة مختلفة، ده من «تعديل» العضو في تبويب «الأعضاء» أو من قسم «رسائل الواتساب» في صفحة الإدارة.</div>
           <div class="card" id="payoutSummary" style="margin-bottom:12px"></div>
           <div class="grid" id="payoutList" style="grid-template-columns:1fr"></div>
         </section>
@@ -403,7 +403,7 @@
         <!-- ============ الإدارة والنشر ============ -->
         <section class="view" id="view-admin">
           <h2 class="sec">حساب الأدمن (جوجل)</h2>
-          <p class="tiny muted" style="margin:-4px 0 12px">نسخة الملف الشغالة دلوقتي: <b>v9</b> — لو الرقم ده على الموقع اللايف مختلف، يبقى الملف الجديد لسه ما اترفعش والموقع شغال بنسخة قديمة.</p>
+          <p class="tiny muted" style="margin:-4px 0 12px">نسخة الملف الشغالة دلوقتي: <b>v10</b> — لو الرقم ده على الموقع اللايف مختلف، يبقى الملف الجديد لسه ما اترفعش والموقع شغال بنسخة قديمة.</p>
           <div class="card">
             <div id="adminAuthBox"></div>
             <div class="divider"></div>
@@ -510,7 +510,8 @@
               <textarea id="payoutTplInput" rows="3"></textarea>
               <div class="row-actions"><button class="btn sm" id="resetPayoutTplBtn" type="button">استعادة النص الافتراضي</button></div>
             </div>
-            <p class="tiny muted" style="margin:10px 0 0">المتغيرات الجاهزة — بتتبدل تلقائياً بقيم كل عضو وقت الإرسال: <code class="inline">{الاسم}</code> <code class="inline">{الشهر}</code> <code class="inline">{الحصة}</code> <code class="inline">{القسط}</code> <code class="inline">{المتبقي}</code> <code class="inline">{مبلغ القبض}</code>. سيب أي خانة فاضية وهيتستخدم النص الافتراضي بتاعها.</p>
+            <p class="tiny muted" style="margin:10px 0 0">المتغيرات الجاهزة — بتتبدل تلقائياً بقيم كل عضو وقت الإرسال: <code class="inline">{الاسم}</code> <code class="inline">{الشهر}</code> <code class="inline">{الحصة}</code> <code class="inline">{القسط}</code> <code class="inline">{المتبقي}</code> <code class="inline">{مبلغ القبض}</code> <code class="inline">{صافي القبض}</code> <code class="inline">{إجمالي القبض}</code> <code class="inline">{خصم القسط}</code>. سيب أي خانة فاضية وهيتستخدم النص الافتراضي بتاعها.</p>
+            <p class="tiny muted" style="margin:6px 0 0"><b>مبلغ القبض في الرسالة بقى الصافي:</b> {مبلغ القبض} و{صافي القبض} بيتحسبوا تلقائياً = قبض الشهر ناقص قسط نفس الشهر المتبقي على صاحب القبض — مثال: القبض ٦٠,٠٠٠ ج وقسط الشهر ٢٠,٠٠٠ ج، فالرسالة توصله بـ ٤٠,٠٠٠ ج. ولو العضو دفع قسط شهر قبضه خلاص، بيوصله القبض كامل من غير خصم. {إجمالي القبض} هو القبض قبل الخصم، و{خصم القسط} هو مبلغ الخصم نفسه — والحساب ده شغال في رسالة القبض ورسالة التذكير والنصوص المخصصة، حتى في القوالب المحفوظة من قبل.</p>
             <div class="row-actions">
               <button class="btn primary" id="saveMsgBtn" type="button">حفظ إعدادات الرسائل</button>
             </div>
@@ -605,7 +606,7 @@
           <div id="mMsgTextWrap" class="hidden span2">
             <label for="mMsgText">نص الرسالة المخصصة</label>
             <textarea id="mMsgText" rows="3" placeholder="مثال: أهلاً {الاسم}، دي رسالة خاصة بيك…"></textarea>
-            <p class="tiny muted" style="margin:6px 0 0">النص ده هيتبعت للعضو ده بدل النص العام — في رسالة تذكير القسط وفي رسالة القبض بتاعته. المتغيرات الجاهزة: {الاسم} · {الشهر} · {الحصة} · {القسط} · {المتبقي} · {مبلغ القبض}.</p>
+            <p class="tiny muted" style="margin:6px 0 0">النص ده هيتبعت للعضو ده بدل النص العام — في رسالة تذكير القسط وفي رسالة القبض بتاعته. المتغيرات الجاهزة: {الاسم} · {الشهر} · {الحصة} · {القسط} · {المتبقي} · {مبلغ القبض} · {صافي القبض} · {إجمالي القبض} · {خصم القسط}. ملحوظة: {مبلغ القبض} و{صافي القبض} هما الصافي بعد خصم قسط شهر القبض المتبقي عليه.</p>
           </div>
         </div>
         <p class="small" id="mCalc" style="margin:8px 0 0"></p>
@@ -687,7 +688,7 @@
        - بدون Firebase: البيانات على هذا الجهاز فقط (localStorage)
        ===================================================================== */
 
-    var APP_BUILD = 'v9';   // رقم نسخة الملف — بيظهر في أول صفحة الإدارة عشان التأكد إن الموقع اللايف شغال بأحدث ملف
+    var APP_BUILD = 'v10';   // رقم نسخة الملف — بيظهر في أول صفحة الإدارة عشان التأكد إن الموقع اللايف شغال بأحدث ملف
     var LS_STATE = 'gameya_deploy_state_v1';
     var LS_STATE_TS = 'gameya_deploy_state_ts_v1';
     var LS_FB    = 'gameya_deploy_fbconfig_v1';
@@ -964,7 +965,7 @@
       var code = err && err.code ? err.code : '';
       lastPushError = (code ? '[' + code + '] ' : '') + (err && err.message ? err.message : 'خطأ غير معروف');
       fbInitError = 'حفظ البيانات على Firestore فشل: ' + lastPushError +
-        ' — ملحوظة: قاعدة Firestore المنشورة لمسار gameya/state (قراءة وكتابة لإيميل الأدمن فقط) صحيحة ومطابقة لمسار الكتابة في البرنامج، فمتغيّرهاش. اتأكد بدلاً من كده من: (١) إن الكونسول اللي فاتحه على نفس المشروع اللي البرنامج متصل بيه: «' + (fbCfg && fbCfg.projectId ? fbCfg.projectId : '') + '» — البيانات بتظهر في Firestore Database ← Data ← مجموعة gameya ← مستند state. (٢) إن الموقع اللايف شغال بأحدث نسخة ملف (رقم النسخة v9 مكتوب في أول صفحة الإدارة هنا). (٣) إن دخولك بحساب الأدمن نفسه واتصال الإنترنت شغال. وبعدين دوس «رفع البيانات إلى Firestore الآن».';
+        ' — ملحوظة: قاعدة Firestore المنشورة لمسار gameya/state (قراءة وكتابة لإيميل الأدمن فقط) صحيحة ومطابقة لمسار الكتابة في البرنامج، فمتغيّرهاش. اتأكد بدلاً من كده من: (١) إن الكونسول اللي فاتحه على نفس المشروع اللي البرنامج متصل بيه: «' + (fbCfg && fbCfg.projectId ? fbCfg.projectId : '') + '» — البيانات بتظهر في Firestore Database ← Data ← مجموعة gameya ← مستند state. (٢) إن الموقع اللايف شغال بأحدث نسخة ملف (رقم النسخة v10 مكتوب في أول صفحة الإدارة هنا). (٣) إن دخولك بحساب الأدمن نفسه واتصال الإنترنت شغال. وبعدين دوس «رفع البيانات إلى Firestore الآن».';
       updateConnBadge(); renderFbStatus();
       toast('البيانات اتحفظت على الجهاز بس ما وصلتش Firestore — شوف «حالة الربط» في صفحة الإدارة');
       /* إعادة محاولة تلقائية بتراجع تدريجي */
@@ -1651,16 +1652,42 @@
        وكل عضو يقدر رسائله تتوقف نهائياً (msgMode=off) أو يبقى له نص مخصص
        (msgMode=custom + msgText) بيتبعت له هو بس في التذكير والقبض. */
     var DEFAULT_REMIND_MSG = 'أهلاً {الاسم}، تذكير من إدارة الجمعية: قسط الشهر {الشهر} ({الحصة}) المستحق {القسط}، والمتبقي عليك {المتبقي}. شكراً لالتزامك.';
-    var DEFAULT_PAYOUT_MSG = 'أهلاً {الاسم}، مبروك! جه دورك في الجمعية — قبض الشهر {الشهر} جاهز بمبلغ {مبلغ القبض}. هنرتّب معاك التسليم في أقرب وقت، وشكراً لالتزامك معانا طول الشهور اللي فاتت.';
+    var DEFAULT_PAYOUT_MSG = 'أهلاً {الاسم}، مبروك! جه دورك في الجمعية — صافي قبض الشهر {الشهر} جاهز بمبلغ {مبلغ القبض} (القبض {إجمالي القبض} مخصوم منه قسط الشهر ده {خصم القسط}). هنرتّب معاك التسليم في أقرب وقت، وشكراً لالتزامك معانا طول الشهور اللي فاتت.';
+    /* خصم قسط شهر القبض: صاحب القبض عليه قسط نفس الشهر، فالرسالة لازم توصله
+       بالصافي مش بالإجمالي — مثال: قبضه ٦٠ ألف وقسط الشهر ده ٢٠ ألف،
+       فالرسالة تقوله ٤٠ ألف. الخصم = المتبقي عليه فعلاً في شهر القبض
+       (القسط ناقص اللي دفعه منه بالفعل)، ولو كان دفع قسط الشهر ده خلاص
+       يبقى الخصم صفر ويوصله القبض كامل. الخصم ما بيزيدش عن مبلغ القبض نفسه. */
+    function payoutDeduction(m, month){
+      var gross = payoutInMonth(m, month);
+      if (!(gross > 0)) return 0;
+      var rem = Math.max(0, installment(m) - paidFor(m.id, month));
+      return Math.min(gross, rem);
+    }
+    function netPayoutInMonth(m, month){
+      return Math.max(0, payoutInMonth(m, month) - payoutDeduction(m, month));
+    }
     function fillMsgTemplate(tpl, m, month, payoutAmt){
       var rem = Math.max(0, installment(m) - paidFor(m.id, month));
+      var inMonth = payoutInMonth(m, month);
+      /* إجمالي القبض قبل الخصم: نصيب الشهر ده لو الشهر ده شهر قبضه،
+         وغير كده القبض الكلي (لأي قالب تذكير يستخدم المتغير بره شهر القبض) */
+      var gross = payoutAmt != null ? payoutAmt : (inMonth > 0 ? inMonth : payoutAmount(m));
+      var ded = inMonth > 0 ? payoutDeduction(m, month) : 0;
+      /* {مبلغ القبض} و{صافي القبض} = الصافي بعد خصم قسط شهر القبض — وده
+         بينطبق على النص العام والنصوص المحفوظة من قبل والنص المخصص لكل عضو،
+         في رسالة القبض وفي أي رسالة تذكير تستخدم نفس المتغير في شهر قبضه */
+      var net = Math.max(0, gross - ded);
       return String(tpl || '')
         .split('{الاسم}').join(m.name)
         .split('{الشهر}').join(String(month))
         .split('{الحصة}').join(shareLabel(m.shares))
         .split('{القسط}').join(fmt(installment(m)))
         .split('{المتبقي}').join(fmt(rem))
-        .split('{مبلغ القبض}').join(fmt(payoutAmt != null ? payoutAmt : payoutAmount(m)));
+        .split('{إجمالي القبض}').join(fmt(gross))
+        .split('{خصم القسط}').join(fmt(ded))
+        .split('{صافي القبض}').join(fmt(net))
+        .split('{مبلغ القبض}').join(fmt(net));
     }
     /* بترجع نص رسالة العضو، أو null لو رسائله موقوفة من إعداداته */
     function memberMessage(m, kind, month, payoutAmt){
@@ -1675,7 +1702,9 @@
       return memberMessage(m, 'remind', month) || fillMsgTemplate(DEFAULT_REMIND_MSG, m, month);
     }
     /* رسالة قبض شهر معين: {الشهر} و{مبلغ القبض} فيها بيبقوا بتوع نصيب الشهر
-       ده بالذات — مهم للعضو اللي قبضه متقسم على شهرين */
+       ده بالذات — مهم للعضو اللي قبضه متقسم على شهرين — و{مبلغ القبض} هو
+       صافي نصيب الشهر ده بعد خصم قسط نفس الشهر المتبقي عليه (fillMsgTemplate
+       هي اللي بتحسب الصافي والخصم من المبلغ الإجمالي اللي بيتبعتلها هنا) */
     function payoutText(m, month){
       var mo = month || m.payoutMonth;
       var amt = payoutInMonth(m, mo);
@@ -1688,6 +1717,8 @@
        بمبلغ النصيب ده (أو شارة إن رسائله موقوفة / مخصصة من إعدادات العضو) */
     function payoutMemberRow(m, mo){
       var fr = memberMonthFrac(m, mo);
+      var dedRow = payoutDeduction(m, mo);
+      var netRow = netPayoutInMonth(m, mo);
       var opts = '';
       for (var i = 1; i <= S.settings.duration; i++)
         opts += '<option value="' + i + '"' + (i === mo ? ' selected' : '') + '>الشهر ' + i + '</option>';
@@ -1698,7 +1729,8 @@
       else msgCtl = '<span class="chip bad">بدون رقم واتساب</span>';
       return '<div class="payout-member"><div><b>' + esc(m.name) + '</b><span class="muted small"> — ' + shareLabel(m.shares) +
         (fr < 1 - 1e-9 ? ' · نصيب الشهر ده ' + fracLabel(fr) + ' من قبضه' : '') +
-        ' — مبلغ قبض الشهر ده ' + fmt(payoutInMonth(m, mo)) + '</span></div>' +
+        ' — مبلغ قبض الشهر ده ' + fmt(payoutInMonth(m, mo)) +
+        (dedRow > 0 ? ' · صافي القبض في الرسالة بعد خصم قسط الشهر (' + fmt(dedRow) + '): <b>' + fmt(netRow) + '</b>' : ' · صافي القبض في الرسالة: <b>' + fmt(netRow) + '</b> (قسط الشهر ده مدفوع)') + '</span></div>' +
         '<div class="pm-ctl"><span class="tiny muted" style="font-weight:700">نقل نصيب الشهر ده إلى:</span>' +
         '<select data-movesplit="' + m.id + '" data-from="' + mo + '" aria-label="نقل نصيب قبض ' + esc(m.name) + ' من الشهر ' + mo + '">' + opts + '</select>' + msgCtl + '</div></div>';
     }

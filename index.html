@@ -387,7 +387,7 @@
 
         <!-- ============ جدول القبض ============ -->
         <section class="view" id="view-payouts">
-          <div class="note" style="margin-bottom:12px"><b>التحكم في شهور القبض:</b> من كارت كل شهر تقدر تحدد <b>تاريخ القبض</b>، وتنقل أي عضو لشهر قبض تاني من القائمة اللي جنب اسمه (النقل بيتم فوراً وبيتحدث في كل التبويبات)، وتبعت لصاحب القبض <b>رسالة القبض على واتساب</b> — ولو عايز توقّف رسائل عضو أو تخصص له رسالة مختلفة، ده من «تعديل» العضو في تبويب «الأعضاء» أو من قسم «رسائل الواتساب» في صفحة الإدارة.</div>
+          <div class="note" style="margin-bottom:12px"><b>التحكم في شهور القبض:</b> من كارت كل شهر تقدر تحدد <b>تاريخ القبض</b>، وتنقل أي نصيب قبض لشهر تاني من القائمة اللي جنبه (النقل بيتم فوراً وبيتحدث في كل التبويبات)، وتبعت لصاحب القبض <b>رسالة القبض على واتساب</b> بمبلغ نصيب الشهر ده. العضو اللي قبضه <b>متقسم على شهرين</b> (من «تعديل» العضو ← «طريقة القبض») بيظهر في الشهرين، وكل نصيب بيتنقل ويتقبض لوحده — ولو عايز توقّف رسائل عضو أو تخصص له رسالة مختلفة، ده من «تعديل» العضو في تبويب «الأعضاء» أو من قسم «رسائل الواتساب» في صفحة الإدارة.</div>
           <div class="card" id="payoutSummary" style="margin-bottom:12px"></div>
           <div class="grid" id="payoutList" style="grid-template-columns:1fr"></div>
         </section>
@@ -403,7 +403,7 @@
         <!-- ============ الإدارة والنشر ============ -->
         <section class="view" id="view-admin">
           <h2 class="sec">حساب الأدمن (جوجل)</h2>
-          <p class="tiny muted" style="margin:-4px 0 12px">نسخة الملف الشغالة دلوقتي: <b>v8</b> — لو الرقم ده على الموقع اللايف مختلف، يبقى الملف الجديد لسه ما اترفعش والموقع شغال بنسخة قديمة.</p>
+          <p class="tiny muted" style="margin:-4px 0 12px">نسخة الملف الشغالة دلوقتي: <b>v9</b> — لو الرقم ده على الموقع اللايف مختلف، يبقى الملف الجديد لسه ما اترفعش والموقع شغال بنسخة قديمة.</p>
           <div class="card">
             <div id="adminAuthBox"></div>
             <div class="divider"></div>
@@ -559,7 +559,7 @@
     <div class="modal-bg" id="memberModal">
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
         <h3 id="memberModalTitle">إضافة عضو</h3>
-        <div class="sub">الحصة بتحدد القسط الشهري والقبض: السهم الكامل يقبض القبضة كاملة في شهره.</div>
+        <div class="sub">الحصة بتحدد القسط الشهري: العضو بيدفع قسط حصته كاملاً كل شهر. والقبض يقدر يبقى كله في شهر واحد، أو يتقسم على شهرين — زي سهم كامل يقبض نصفه في شهر والنصف التاني في شهر آخر.</div>
         <div class="form-grid">
           <div><label for="mName">اسم العضو *</label><input id="mName" type="text" placeholder="الاسم بالكامل" /></div>
           <div><label for="mPhone">رقم الواتساب</label><input id="mPhone" type="tel" class="ltr" placeholder="01xxxxxxxxx" /></div>
@@ -575,6 +575,25 @@
             </select>
           </div>
           <div><label for="mPayoutMonth">شهر القبض</label><select id="mPayoutMonth"></select></div>
+          <div>
+            <label for="mSplitMode">طريقة القبض</label>
+            <select id="mSplitMode">
+              <option value="single">القبض كامل في شهر واحد</option>
+              <option value="split">تقسيم القبض على شهرين</option>
+            </select>
+          </div>
+          <div id="mSplitMonth2Wrap" class="hidden">
+            <label for="mPayoutMonth2">شهر القبض الثاني</label>
+            <select id="mPayoutMonth2"></select>
+          </div>
+          <div id="mSplitFracWrap" class="hidden">
+            <label for="mSplitFrac">نسبة القبض في الشهر الأول</label>
+            <select id="mSplitFrac">
+              <option value="0.5">النصف — والنصف الباقي في الشهر الثاني</option>
+              <option value="0.25">الربع — والباقي (ثلاثة أرباع) في الشهر الثاني</option>
+              <option value="0.75">ثلاثة أرباع — والباقي (الربع) في الشهر الثاني</option>
+            </select>
+          </div>
           <div>
             <label for="mMsgMode">رسائل الواتساب لهذا العضو</label>
             <select id="mMsgMode">
@@ -668,7 +687,7 @@
        - بدون Firebase: البيانات على هذا الجهاز فقط (localStorage)
        ===================================================================== */
 
-    var APP_BUILD = 'v8';   // رقم نسخة الملف — بيظهر في أول صفحة الإدارة عشان التأكد إن الموقع اللايف شغال بأحدث ملف
+    var APP_BUILD = 'v9';   // رقم نسخة الملف — بيظهر في أول صفحة الإدارة عشان التأكد إن الموقع اللايف شغال بأحدث ملف
     var LS_STATE = 'gameya_deploy_state_v1';
     var LS_STATE_TS = 'gameya_deploy_state_ts_v1';
     var LS_FB    = 'gameya_deploy_fbconfig_v1';
@@ -681,7 +700,7 @@
         settings: { shareValue: 10000, totalShares: 10, duration: 10,
                     passwordHash: '', adminEmail: DEFAULT_ADMIN_EMAIL, autoLockMinutes: 5,
                     remindersOn: true, remindTemplate: '', payoutTemplate: '' },
-        members: [],   // {id,name,phone,shares,payoutMonth,msgMode,msgText}
+        members: [],   // {id,name,phone,shares,payoutMonth,payoutSplits:[{month,frac}],msgMode,msgText} — payoutMonth هو أول شهور القبض (للتوافق)، والتقسيم الفعلي في payoutSplits
         payments: [],  // {id,memberId,month,amount,date}
         payouts: [],   // {month, paidAt}
         payoutDates: [] // {month, date} — تاريخ قبض اختياري لكل شهر
@@ -782,8 +801,56 @@
       S.payoutDates = (S.payoutDates || []).filter(function(x){ return x.month !== month; });
       if (dateStr) S.payoutDates.push({ month: month, date: dateStr });
     }
-    function membersOfMonth(month){ return S.members.filter(function(m){ return m.payoutMonth === month; }); }
-    function monthSharesSum(month){ return membersOfMonth(month).reduce(function(a, m){ return a + (+m.shares || 0); }, 0); }
+    /* أصحاب قبض شهر معين = كل عضو له نصيب (ولو جزئي) في الشهر ده، وحصص
+       الشهر = مجموع (حصص كل عضو × نسبة نصيبه في الشهر) */
+    function membersOfMonth(month){ return S.members.filter(function(m){ return memberMonthFrac(m, month) > 0; }); }
+    function monthSharesSum(month){
+      return Math.round(S.members.reduce(function(a, m){ return a + memberMonthShares(m, month); }, 0) * 100) / 100;
+    }
+    /* ---------------- تقسيم القبض على أكثر من شهر ----------------
+       العضو يقدر يدخل بحصة كاملة ويدفع قسطها كامل كل شهر، لكن قبضه يتقسم
+       على شهرين (أو أكتر نظرياً): payoutSplits = [{month, frac}] ومجموع
+       الـ frac يساوي 1. النصيب اللي بيتحسب لشهر قبض معين = حصص العضو ×
+       نسبة الشهر ده، وهو ده اللي بيكمل سهم الشهر الواحد. البيانات القديمة
+       (payoutMonth بس من غير تقسيم) بتتحول تلقائياً لنصيب واحد كامل. */
+    function memberSplits(m){
+      var list = [];
+      if (m && Array.isArray(m.payoutSplits)){
+        m.payoutSplits.forEach(function(s){
+          if (!s) return;
+          var mo = +s.month, fr = +s.frac;
+          if (!(mo >= 1) || !(fr > 0)) return;
+          var ex = null;
+          list.forEach(function(x){ if (x.month === mo) ex = x; });
+          if (ex) ex.frac += fr; else list.push({ month: mo, frac: fr });
+        });
+      }
+      if (!list.length) list = [{ month: (+(m && m.payoutMonth) || 1), frac: 1 }];
+      var sum = list.reduce(function(a, s){ return a + s.frac; }, 0);
+      if (sum > 0 && Math.abs(sum - 1) > 1e-9)
+        list.forEach(function(s){ s.frac = Math.round((s.frac / sum) * 10000) / 10000; });
+      list.sort(function(a, b){ return a.month - b.month; });
+      return list;
+    }
+    function memberMonthFrac(m, month){
+      var sp = memberSplits(m), f = 0;
+      sp.forEach(function(s){ if (s.month === month) f += s.frac; });
+      return f;
+    }
+    function memberMonthShares(m, month){ return (+m.shares || 0) * memberMonthFrac(m, month); }
+    function payoutInMonth(m, month){ return payoutAmount(m) * memberMonthFrac(m, month); }
+    function fracLabel(f){
+      if (Math.abs(f - 1) < 1e-9) return 'كامل';
+      if (Math.abs(f - 0.5) < 1e-9) return 'النصف';
+      if (Math.abs(f - 0.25) < 1e-9) return 'الربع';
+      if (Math.abs(f - 0.75) < 1e-9) return 'ثلاثة أرباع';
+      return Math.round(f * 100) + '٪';
+    }
+    function splitsText(m){
+      var sp = memberSplits(m);
+      if (sp.length === 1) return 'شهر ' + sp[0].month;
+      return sp.map(function(s){ return fracLabel(s.frac) + ' في شهر ' + s.month; }).join(' و');
+    }
     function memberById(id){ return S.members.find(function(m){ return m.id === id; }) || null; }
 
     /* ---------------- الحفظ والتحميل ---------------- */
@@ -805,8 +872,9 @@
       }
       if (Array.isArray(raw.members)) d.members = raw.members.filter(function(m){
         return m && m.id && m.name; }).map(function(m){
+          var sp = memberSplits(m);
           return { id: String(m.id), name: String(m.name), phone: String(m.phone || ''),
-                   shares: +m.shares || 0.25, payoutMonth: +m.payoutMonth || 1,
+                   shares: +m.shares || 0.25, payoutMonth: sp[0].month, payoutSplits: sp,
                    msgMode: ['off', 'custom'].indexOf(m.msgMode) > -1 ? m.msgMode : 'default',
                    msgText: String(m.msgText || '') };
         });
@@ -896,7 +964,7 @@
       var code = err && err.code ? err.code : '';
       lastPushError = (code ? '[' + code + '] ' : '') + (err && err.message ? err.message : 'خطأ غير معروف');
       fbInitError = 'حفظ البيانات على Firestore فشل: ' + lastPushError +
-        ' — ملحوظة: قاعدة Firestore المنشورة لمسار gameya/state (قراءة وكتابة لإيميل الأدمن فقط) صحيحة ومطابقة لمسار الكتابة في البرنامج، فمتغيّرهاش. اتأكد بدلاً من كده من: (١) إن الكونسول اللي فاتحه على نفس المشروع اللي البرنامج متصل بيه: «' + (fbCfg && fbCfg.projectId ? fbCfg.projectId : '') + '» — البيانات بتظهر في Firestore Database ← Data ← مجموعة gameya ← مستند state. (٢) إن الموقع اللايف شغال بأحدث نسخة ملف (رقم النسخة v8 مكتوب في أول صفحة الإدارة هنا). (٣) إن دخولك بحساب الأدمن نفسه واتصال الإنترنت شغال. وبعدين دوس «رفع البيانات إلى Firestore الآن».';
+        ' — ملحوظة: قاعدة Firestore المنشورة لمسار gameya/state (قراءة وكتابة لإيميل الأدمن فقط) صحيحة ومطابقة لمسار الكتابة في البرنامج، فمتغيّرهاش. اتأكد بدلاً من كده من: (١) إن الكونسول اللي فاتحه على نفس المشروع اللي البرنامج متصل بيه: «' + (fbCfg && fbCfg.projectId ? fbCfg.projectId : '') + '» — البيانات بتظهر في Firestore Database ← Data ← مجموعة gameya ← مستند state. (٢) إن الموقع اللايف شغال بأحدث نسخة ملف (رقم النسخة v9 مكتوب في أول صفحة الإدارة هنا). (٣) إن دخولك بحساب الأدمن نفسه واتصال الإنترنت شغال. وبعدين دوس «رفع البيانات إلى Firestore الآن».';
       updateConnBadge(); renderFbStatus();
       toast('البيانات اتحفظت على الجهاز بس ما وصلتش Firestore — شوف «حالة الربط» في صفحة الإدارة');
       /* إعادة محاولة تلقائية بتراجع تدريجي */
@@ -1303,7 +1371,7 @@
         (S.members.length === 0
           ? '<p class="small muted" style="margin:10px 0 0">لا يوجد أعضاء بعد — ابدأ من تبويب «الأعضاء». البرنامج يبدأ فاضي تماماً من غير أي بيانات تجريبية.</p>'
           : '<div class="kv">' + S.members.map(function(m){
-              return '<span>' + esc(m.name) + ': <b>' + shareLabel(m.shares) + '</b> — قبض الشهر ' + m.payoutMonth + '</span>';
+              return '<span>' + esc(m.name) + ': <b>' + shareLabel(m.shares) + '</b> — القبض: ' + splitsText(m) + '</span>';
             }).join('') + '</div>');
 
       var nextHtml = '';
@@ -1313,8 +1381,8 @@
         if (payoutDone(mo)) continue;
         nextHtml = '<div class="card"><div class="member-head"><div class="avatar">قبض</div><div>' +
           '<div class="nm">الشهر ' + mo + ' — مجموع الحصص ' + monthSharesSum(mo) + ' سهم</div>' +
-          '<div class="small muted">' + ms.map(function(m){ return esc(m.name) + ' (' + fmt(payoutAmount(m)) + ')'; }).join(' · ') + '</div>' +
-          '</div></div><div class="kv"><span>إجمالي القبض: <b>' + fmt(ms.reduce(function(a, m){ return a + payoutAmount(m); }, 0)) + '</b></span>' +
+          '<div class="small muted">' + ms.map(function(m){ return esc(m.name) + ' (' + fmt(payoutInMonth(m, mo)) + ')'; }).join(' · ') + '</div>' +
+          '</div></div><div class="kv"><span>إجمالي القبض: <b>' + fmt(ms.reduce(function(a, m){ return a + payoutInMonth(m, mo); }, 0)) + '</b></span>' +
           '<span>القبضة الشهرية الكلية: <b>' + fmt(monthlyPot()) + '</b></span>' +
           (payoutDateOf(mo) ? '<span>تاريخ القبض: <b>' + esc(payoutDateOf(mo)) + '</b></span>' : '') + '</div>' +
           '<div class="row-actions"><button class="btn sm" type="button" data-goto-payouts="1">فتح جدول القبض</button></div></div>';
@@ -1339,7 +1407,7 @@
     }
     function maxLockedDuration(){
       var mx = 0;
-      S.members.forEach(function(m){ mx = Math.max(mx, m.payoutMonth); });
+      S.members.forEach(function(m){ memberSplits(m).forEach(function(s){ mx = Math.max(mx, s.month); }); });
       S.payouts.forEach(function(p){ mx = Math.max(mx, p.month); });
       S.payments.forEach(function(p){ mx = Math.max(mx, p.month); });
       return mx;
@@ -1398,14 +1466,17 @@
         var paid = memberTotalPaid(m);
         var totalDue = installment(m) * S.settings.duration;
         var pct = totalDue > 0 ? Math.min(100, Math.round(paid / totalDue * 100)) : 0;
-        var got = payoutDone(m.payoutMonth);
+        var msp = memberSplits(m);
+        var got = msp.every(function(s){ return payoutDone(s.month); });
         return '<div class="card">' +
           '<div class="member-head"><div class="avatar">' + esc(m.name.trim().charAt(0) || '؟') + '</div><div style="flex:1;min-width:0">' +
           '<div class="nm">' + esc(m.name) + '</div>' +
           '<div class="small muted">' + (m.phone ? 'واتساب: <span class="ltr" style="display:inline-block">' + esc(m.phone) + '</span>' : 'بدون رقم واتساب') + '</div></div>' +
-          (got ? '<span class="chip ok">قبض خلاص</span>' : '<span class="chip neutral">القبض: شهر ' + m.payoutMonth + '</span>') +
+          (got ? '<span class="chip ok">قبض خلاص</span>' : '<span class="chip neutral">القبض: ' + splitsText(m) + '</span>') +
           '</div>' +
-          '<div class="kv"><span>الحصة: <b>' + shareLabel(m.shares) + '</b></span><span>القسط الشهري: <b>' + fmt(installment(m)) + '</b></span><span>مبلغ القبض: <b>' + fmt(payoutAmount(m)) + '</b></span><span>إجمالي المدفوع: <b>' + fmt(paid) + '</b> من ' + fmt(totalDue) + '</span></div>' +
+          '<div class="kv"><span>الحصة: <b>' + shareLabel(m.shares) + '</b></span><span>القسط الشهري: <b>' + fmt(installment(m)) + '</b></span><span>مبلغ القبض: <b>' + fmt(payoutAmount(m)) + '</b></span>' +
+          (msp.length > 1 ? '<span>تقسيم القبض: <b>' + msp.map(function(s){ return fmt(payoutInMonth(m, s.month)) + ' في الشهر ' + s.month; }).join(' · ') + '</b></span>' : '') +
+          '<span>إجمالي المدفوع: <b>' + fmt(paid) + '</b> من ' + fmt(totalDue) + '</span></div>' +
           '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
           '<div class="progress-line"><span>نسبة سداده الكلية</span><span>' + pct + '٪</span></div>' +
           '<div class="row-actions">' +
@@ -1423,16 +1494,40 @@
       }
       sel.innerHTML = html;
     }
+    /* تقسيم القبض كما هو مختار في نموذج العضو دلوقتي */
+    function formSplits(){
+      var mo1 = +$('mPayoutMonth').value || 1;
+      if ($('mSplitMode').value !== 'split') return [{ month: mo1, frac: 1 }];
+      var mo2 = +$('mPayoutMonth2').value || 1;
+      var f = +$('mSplitFrac').value || 0.5;
+      if (mo2 === mo1) return [{ month: mo1, frac: 1 }];
+      return [{ month: mo1, frac: f }, { month: mo2, frac: Math.round((1 - f) * 100) / 100 }];
+    }
+    function toggleSplitUI(){
+      var split = $('mSplitMode').value === 'split';
+      $('mSplitMonth2Wrap').classList.toggle('hidden', !split);
+      $('mSplitFracWrap').classList.toggle('hidden', !split);
+    }
     function updateMemberCalc(){
       var sh = +$('mShares').value || 1;
-      var mo = +$('mPayoutMonth').value || 1;
-      $('mCalc').innerHTML = 'القسط الشهري: <b>' + fmt(S.settings.shareValue * sh) + '</b> · مبلغ القبض في الشهر ' + mo + ': <b>' + fmt(S.settings.shareValue * S.settings.duration * sh) + '</b>';
-      var others = S.members.filter(function(m){ return m.payoutMonth === mo && m.id !== editingMemberId; })
-        .reduce(function(a, m){ return a + (+m.shares || 0); }, 0);
-      var totalIf = others + sh;
-      var cls = Math.abs(totalIf - 1) < 1e-9 ? 'var(--ok)' : (totalIf > 1 ? 'var(--bad)' : 'var(--warn)');
-      $('mMonthState').innerHTML = 'حصص الشهر ' + mo + ' بعد إضافة العضو: <b style="color:' + cls + '">' + totalIf + ' من 1 سهم</b>' +
-        (Math.abs(totalIf - 1) < 1e-9 ? ' — الشهر مكتمل ✓' : (totalIf > 1 ? ' — زيادة عن سهم كامل، القبضة هتتعدى القبضة الشهرية!' : ' — لسه ناقص ' + (Math.round((1 - totalIf) * 100) / 100) + ' سهم'));
+      var sp = formSplits();
+      var total = S.settings.shareValue * S.settings.duration * sh;
+      $('mCalc').innerHTML = 'القسط الشهري: <b>' + fmt(S.settings.shareValue * sh) + '</b> · إجمالي القبض: <b>' + fmt(total) + '</b>' +
+        (sp.length > 1
+          ? '<br>التقسيم: ' + sp.map(function(s){ return '<b>' + fmt(total * s.frac) + '</b> (' + fracLabel(s.frac) + ') في الشهر ' + s.month; }).join(' · ')
+          : ' — كامل في الشهر ' + sp[0].month);
+      if ($('mSplitMode').value === 'split' && (+$('mPayoutMonth2').value || 1) === (+$('mPayoutMonth').value || 1)){
+        $('mMonthState').innerHTML = '<b style="color:var(--bad)">اختار شهرين مختلفين للتقسيم — الشهر الأول والثاني زي بعض دلوقتي، والقبض هيتحسب كأنه في شهر واحد.</b>';
+        return;
+      }
+      $('mMonthState').innerHTML = sp.map(function(s){
+        var others = S.members.filter(function(m){ return m.id !== editingMemberId; })
+          .reduce(function(a, m){ return a + memberMonthShares(m, s.month); }, 0);
+        var totalIf = Math.round((others + sh * s.frac) * 100) / 100;
+        var cls = Math.abs(totalIf - 1) < 1e-9 ? 'var(--ok)' : (totalIf > 1 ? 'var(--bad)' : 'var(--warn)');
+        return 'حصص الشهر ' + s.month + ' بعد الحفظ: <b style="color:' + cls + '">' + totalIf + ' من 1 سهم</b>' +
+          (Math.abs(totalIf - 1) < 1e-9 ? ' — الشهر مكتمل ✓' : (totalIf > 1 ? ' — زيادة عن سهم كامل، القبضة هتتعدى القبضة الشهرية!' : ' — لسه ناقص ' + (Math.round((1 - totalIf) * 100) / 100) + ' سهم'));
+      }).join('<br>');
     }
     function toggleMsgText(){
       $('mMsgTextWrap').classList.toggle('hidden', $('mMsgMode').value !== 'custom');
@@ -1443,7 +1538,15 @@
       $('mName').value = member ? member.name : '';
       $('mPhone').value = member ? member.phone : '';
       $('mShares').value = member ? String(member.shares) : '1';
-      fillPayoutMonthSelect($('mPayoutMonth'), member ? member.payoutMonth : 1);
+      var sp = member ? memberSplits(member) : [{ month: 1, frac: 1 }];
+      fillPayoutMonthSelect($('mPayoutMonth'), sp[0].month);
+      var mo2 = sp.length > 1 ? sp[1].month
+        : (sp[0].month >= S.settings.duration ? Math.max(1, sp[0].month - 1) : sp[0].month + 1);
+      fillPayoutMonthSelect($('mPayoutMonth2'), mo2);
+      $('mSplitMode').value = sp.length > 1 ? 'split' : 'single';
+      var f0 = sp.length > 1 ? sp[0].frac : 0.5;
+      $('mSplitFrac').value = Math.abs(f0 - 0.25) < 0.01 ? '0.25' : (Math.abs(f0 - 0.75) < 0.01 ? '0.75' : '0.5');
+      toggleSplitUI();
       $('mMsgMode').value = member ? (member.msgMode || 'default') : 'default';
       $('mMsgText').value = member ? (member.msgText || '') : '';
       toggleMsgText();
@@ -1456,8 +1559,12 @@
       var msgMode = $('mMsgMode').value;
       var msgText = $('mMsgText').value.trim();
       if (msgMode === 'custom' && !msgText){ toast('اخترت «رسالة مخصصة» — اكتب نص الرسالة أو ارجع للاختيار الافتراضي'); return; }
+      if ($('mSplitMode').value === 'split' && (+$('mPayoutMonth2').value || 1) === (+$('mPayoutMonth').value || 1)){
+        toast('اختار شهرين مختلفين لتقسيم القبض'); return;
+      }
+      var sp = formSplits();
       var data = { name: name, phone: $('mPhone').value.trim(),
-                   shares: +$('mShares').value || 1, payoutMonth: +$('mPayoutMonth').value || 1,
+                   shares: +$('mShares').value || 1, payoutMonth: sp[0].month, payoutSplits: sp,
                    msgMode: msgMode, msgText: msgText };
       var othersSub = S.members.filter(function(m){ return m.id !== editingMemberId; })
         .reduce(function(a, m){ return a + (+m.shares || 0); }, 0);
@@ -1503,7 +1610,7 @@
           remindCtl = '<button class="btn sm wa" type="button" data-act="remind" data-id="' + m.id + '" data-month="' + month + '">تذكير واتساب</button>' +
             (m.msgMode === 'custom' ? ' <span class="chip neutral">هيوصله نصه المخصص</span>' : '');
         return '<div class="card"><div class="member-head"><div class="avatar">' + esc(m.name.trim().charAt(0) || '؟') + '</div>' +
-          '<div style="flex:1;min-width:0"><div class="nm">' + esc(m.name) + '</div><div class="small muted">' + shareLabel(m.shares) + ' · قبضه شهر ' + m.payoutMonth + '</div></div>' + chip + '</div>' +
+          '<div style="flex:1;min-width:0"><div class="nm">' + esc(m.name) + '</div><div class="small muted">' + shareLabel(m.shares) + ' · قبضه: ' + splitsText(m) + '</div></div>' + chip + '</div>' +
           '<div class="kv"><span>مستحق الشهر: <b>' + fmt(d) + '</b></span><span>المدفوع: <b>' + fmt(p) + '</b></span><span>المتبقي: <b>' + fmt(Math.max(0, r)) + '</b></span></div>' +
           '<div class="row-actions">' +
             '<button class="btn sm primary" type="button" data-act="pay" data-id="' + m.id + '" data-month="' + month + '">' + (p > 0 ? 'تسجيل دفعة أخرى' : 'تسجيل دفعة') + '</button>' +
@@ -1545,7 +1652,7 @@
        (msgMode=custom + msgText) بيتبعت له هو بس في التذكير والقبض. */
     var DEFAULT_REMIND_MSG = 'أهلاً {الاسم}، تذكير من إدارة الجمعية: قسط الشهر {الشهر} ({الحصة}) المستحق {القسط}، والمتبقي عليك {المتبقي}. شكراً لالتزامك.';
     var DEFAULT_PAYOUT_MSG = 'أهلاً {الاسم}، مبروك! جه دورك في الجمعية — قبض الشهر {الشهر} جاهز بمبلغ {مبلغ القبض}. هنرتّب معاك التسليم في أقرب وقت، وشكراً لالتزامك معانا طول الشهور اللي فاتت.';
-    function fillMsgTemplate(tpl, m, month){
+    function fillMsgTemplate(tpl, m, month, payoutAmt){
       var rem = Math.max(0, installment(m) - paidFor(m.id, month));
       return String(tpl || '')
         .split('{الاسم}').join(m.name)
@@ -1553,48 +1660,56 @@
         .split('{الحصة}').join(shareLabel(m.shares))
         .split('{القسط}').join(fmt(installment(m)))
         .split('{المتبقي}').join(fmt(rem))
-        .split('{مبلغ القبض}').join(fmt(payoutAmount(m)));
+        .split('{مبلغ القبض}').join(fmt(payoutAmt != null ? payoutAmt : payoutAmount(m)));
     }
     /* بترجع نص رسالة العضو، أو null لو رسائله موقوفة من إعداداته */
-    function memberMessage(m, kind, month){
+    function memberMessage(m, kind, month, payoutAmt){
       if (!m || m.msgMode === 'off') return null;
-      if (m.msgMode === 'custom' && (m.msgText || '').trim()) return fillMsgTemplate(m.msgText, m, month);
+      if (m.msgMode === 'custom' && (m.msgText || '').trim()) return fillMsgTemplate(m.msgText, m, month, payoutAmt);
       var tpl = kind === 'payout'
         ? (String(S.settings.payoutTemplate || '').trim() || DEFAULT_PAYOUT_MSG)
         : (String(S.settings.remindTemplate || '').trim() || DEFAULT_REMIND_MSG);
-      return fillMsgTemplate(tpl, m, month);
+      return fillMsgTemplate(tpl, m, month, payoutAmt);
     }
     function remindText(m, month){
       return memberMessage(m, 'remind', month) || fillMsgTemplate(DEFAULT_REMIND_MSG, m, month);
     }
-    function payoutText(m){
-      return memberMessage(m, 'payout', m.payoutMonth) || fillMsgTemplate(DEFAULT_PAYOUT_MSG, m, m.payoutMonth);
+    /* رسالة قبض شهر معين: {الشهر} و{مبلغ القبض} فيها بيبقوا بتوع نصيب الشهر
+       ده بالذات — مهم للعضو اللي قبضه متقسم على شهرين */
+    function payoutText(m, month){
+      var mo = month || m.payoutMonth;
+      var amt = payoutInMonth(m, mo);
+      return memberMessage(m, 'payout', mo, amt) || fillMsgTemplate(DEFAULT_PAYOUT_MSG, m, mo, amt);
     }
 
     /* ---------------- جدول القبض ---------------- */
-    /* صف صاحب قبض داخل كارت شهره: نقل فوري لشهر تاني + رسالة قبض واتساب
-       (أو شارة إن رسائله موقوفة / مخصصة من إعدادات العضو) */
-    function payoutMemberRow(m){
+    /* صف نصيب قبض داخل كارت شهره: العضو اللي قبضه متقسم بيظهر في كل شهر من
+       شهوره بنصيبه بس، وكل نصيب بيتنقل لوحده لشهر تاني + رسالة قبض واتساب
+       بمبلغ النصيب ده (أو شارة إن رسائله موقوفة / مخصصة من إعدادات العضو) */
+    function payoutMemberRow(m, mo){
+      var fr = memberMonthFrac(m, mo);
       var opts = '';
       for (var i = 1; i <= S.settings.duration; i++)
-        opts += '<option value="' + i + '"' + (i === m.payoutMonth ? ' selected' : '') + '>الشهر ' + i + '</option>';
+        opts += '<option value="' + i + '"' + (i === mo ? ' selected' : '') + '>الشهر ' + i + '</option>';
       var msgCtl;
       if (m.msgMode === 'off') msgCtl = '<span class="chip warn">🔕 رسائل هذا العضو موقوفة</span>';
-      else if (waNumber(m.phone)) msgCtl = '<button class="btn sm wa" type="button" data-act="payoutmsg" data-id="' + m.id + '">💬 رسالة القبض واتساب</button>' +
+      else if (waNumber(m.phone)) msgCtl = '<button class="btn sm wa" type="button" data-act="payoutmsg" data-id="' + m.id + '" data-month="' + mo + '">💬 رسالة القبض واتساب</button>' +
         (m.msgMode === 'custom' ? ' <span class="chip neutral">هيوصله نصه المخصص</span>' : '');
       else msgCtl = '<span class="chip bad">بدون رقم واتساب</span>';
-      return '<div class="payout-member"><div><b>' + esc(m.name) + '</b><span class="muted small"> — ' + shareLabel(m.shares) + ' — مبلغ القبض ' + fmt(payoutAmount(m)) + '</span></div>' +
-        '<div class="pm-ctl"><span class="tiny muted" style="font-weight:700">نقل شهر القبض إلى:</span>' +
-        '<select data-movem="' + m.id + '" aria-label="نقل شهر قبض ' + esc(m.name) + '">' + opts + '</select>' + msgCtl + '</div></div>';
+      return '<div class="payout-member"><div><b>' + esc(m.name) + '</b><span class="muted small"> — ' + shareLabel(m.shares) +
+        (fr < 1 - 1e-9 ? ' · نصيب الشهر ده ' + fracLabel(fr) + ' من قبضه' : '') +
+        ' — مبلغ قبض الشهر ده ' + fmt(payoutInMonth(m, mo)) + '</span></div>' +
+        '<div class="pm-ctl"><span class="tiny muted" style="font-weight:700">نقل نصيب الشهر ده إلى:</span>' +
+        '<select data-movesplit="' + m.id + '" data-from="' + mo + '" aria-label="نقل نصيب قبض ' + esc(m.name) + ' من الشهر ' + mo + '">' + opts + '</select>' + msgCtl + '</div></div>';
     }
     function renderPayouts(){
       var doneCount = S.payouts.length;
       $('payoutSummary').innerHTML = 'القبضة الشهرية الكلية: <b>' + fmt(monthlyPot()) + '</b> · شهور تم تسليم قبضها: <b>' + doneCount + '</b> من <b>' + S.settings.duration + '</b> · إجمالي ما سُلّم: <b>' + fmt(S.payouts.reduce(function(a, p){
-        return a + membersOfMonth(p.month).reduce(function(x, m){ return x + payoutAmount(m); }, 0); }, 0)) + '</b>';
+        return a + membersOfMonth(p.month).reduce(function(x, m){ return x + payoutInMonth(m, p.month); }, 0); }, 0)) + '</b>';
       var html = '';
       for (var mo = 1; mo <= S.settings.duration; mo++){
         var ms = membersOfMonth(mo), sum = monthSharesSum(mo), done = payoutDone(mo);
-        var totalAmt = ms.reduce(function(a, m){ return a + payoutAmount(m); }, 0);
+        var totalAmt = ms.reduce(function(a, m){ return a + payoutInMonth(m, mo); }, 0);
         var pdate = payoutDateOf(mo);
         var status = !ms.length ? '<span class="chip bad">لا يوجد صاحب قبض</span>'
           : Math.abs(sum - 1) > 1e-9 ? '<span class="chip warn">حصص الشهر ' + sum + ' من 1 — غير مكتمل</span>'
@@ -1608,7 +1723,7 @@
           '<input type="date" data-pdate="' + mo + '" value="' + esc(pdate) + '" aria-label="تاريخ قبض الشهر ' + mo + '" />' +
           '<button class="btn sm" type="button" data-act="setpdate" data-month="' + mo + '">حفظ التاريخ</button>' +
           (pdate ? '<button class="btn sm danger" type="button" data-act="clearpdate" data-month="' + mo + '">مسح التاريخ</button>' : '') + '</div>' +
-          (ms.length ? ms.map(function(m){ return payoutMemberRow(m); }).join('') : '') +
+          (ms.length ? ms.map(function(m){ return payoutMemberRow(m, mo); }).join('') : '') +
           (ms.length ? '<div class="row-actions">' + (done
             ? '<button class="btn sm danger" type="button" data-act="unpayout" data-month="' + mo + '">إلغاء تأكيد التسليم</button>'
             : '<button class="btn sm primary" type="button" data-act="payout" data-month="' + mo + '">تأكيد تسليم القبض</button>') + '</div>' : '') +
@@ -1630,7 +1745,7 @@
         if (!ms.length) checks.push({ level: 'fail', title: 'شهر القبض ' + mo + ': لا يوجد صاحب قبض',
           detail: 'لازم حصص أصحاب كل شهر تساوي سهماً كاملاً بالضبط عشان القبضة تطلع كاملة.' });
         else if (Math.abs(sum - 1) > 1e-9) checks.push({ level: 'fail', title: 'شهر القبض ' + mo + ': الحصص ' + sum + ' من 1',
-          detail: 'أصحاب الشهر: ' + ms.map(function(m){ return m.name + ' (' + m.shares + ')'; }).join('، ') + ' — الناقص/الزائد ' + Math.round(Math.abs(1 - sum) * 100) / 100 + ' سهم.' });
+          detail: 'أصحاب الشهر: ' + ms.map(function(m){ return m.name + ' (' + memberMonthShares(m, mo) + ')'; }).join('، ') + ' — الناقص/الزائد ' + Math.round(Math.abs(1 - sum) * 100) / 100 + ' سهم.' });
         else checks.push({ level: 'ok', title: 'شهر القبض ' + mo + ': الحصص مكتملة (1 سهم)',
           detail: ms.map(function(m){ return m.name; }).join('، ') + ' — إجمالي القبض ' + fmt(monthlyPot()) + ' يساوي القبضة الشهرية.' });
       }
@@ -1674,7 +1789,7 @@
         return '<div class="check ' + c.level + '"><div class="ic">' + ic + '</div><div><div class="t">' + esc(c.title) + '</div><div class="d">' + esc(c.detail) + '</div></div></div>';
       }).join('');
       var totalCollected = S.payments.reduce(function(a, p){ return a + (+p.amount || 0); }, 0);
-      var totalPayouts = S.payouts.reduce(function(a, p){ return a + membersOfMonth(p.month).reduce(function(x, m){ return x + payoutAmount(m); }, 0); }, 0);
+      var totalPayouts = S.payouts.reduce(function(a, p){ return a + membersOfMonth(p.month).reduce(function(x, m){ return x + payoutInMonth(m, p.month); }, 0); }, 0);
       $('reviewTotals').innerHTML = '<div class="kv" style="margin-top:0">' +
         '<span>قسط السهم: <b>' + fmt(S.settings.shareValue) + '</b></span>' +
         '<span>الأسهم: <b>' + S.settings.totalShares + '</b></span>' +
@@ -1690,13 +1805,16 @@
       var m = memberById(memberId); if (!m) return;
       stmtMemberId = memberId;
       $('stmtTitle').textContent = 'كشف حساب — ' + m.name;
-      $('stmtSub').textContent = shareLabel(m.shares) + ' · القسط الشهري ' + fmt(installment(m)) + ' · القبض في الشهر ' + m.payoutMonth + ' بمبلغ ' + fmt(payoutAmount(m)) + (payoutDone(m.payoutMonth) ? ' (تم قبضه ✓)' : '');
+      $('stmtSub').textContent = shareLabel(m.shares) + ' · القسط الشهري ' + fmt(installment(m)) + ' · القبض: ' + memberSplits(m).map(function(s){
+        return fmt(payoutInMonth(m, s.month)) + ' في الشهر ' + s.month + (s.frac < 1 - 1e-9 ? ' (' + fracLabel(s.frac) + ')' : '') + (payoutDone(s.month) ? ' (تم قبضه ✓)' : '');
+      }).join(' · ');
       var rows = '', totD = 0, totP = 0;
       for (var i = 1; i <= S.settings.duration; i++){
         var d = installment(m), p = paidFor(m.id, i), r = d - p;
         totD += d; totP += p;
         var st = r <= 0 ? '<span class="chip ok">خالص</span>' : p > 0 ? '<span class="chip warn">جزئي</span>' : '<span class="chip bad">غير مدفوع</span>';
-        rows += '<tr><td>الشهر ' + i + (i === m.payoutMonth ? ' (شهر قبضه)' : '') + '</td><td>' + fmt(d) + '</td><td>' + fmt(p) + '</td><td>' + fmt(Math.max(0, r)) + '</td><td>' + st + '</td></tr>';
+        var sfr = memberMonthFrac(m, i);
+        rows += '<tr><td>الشهر ' + i + (sfr > 0 ? ' (شهر قبضه' + (sfr < 1 - 1e-9 ? ' — ' + fracLabel(sfr) + ' القبض' : '') + ')' : '') + '</td><td>' + fmt(d) + '</td><td>' + fmt(p) + '</td><td>' + fmt(Math.max(0, r)) + '</td><td>' + st + '</td></tr>';
       }
       $('stmtBody').innerHTML = '<div class="table-wrap"><table><thead><tr><th>الشهر</th><th>المستحق</th><th>المدفوع</th><th>المتبقي</th><th>الحالة</th></tr></thead><tbody>' + rows +
         '<tr><td><b>الإجمالي</b></td><td><b>' + fmt(totD) + '</b></td><td><b>' + fmt(totP) + '</b></td><td><b>' + fmt(Math.max(0, totD - totP)) + '</b></td><td></td></tr>' +
@@ -1712,7 +1830,11 @@
         lines.push('الشهر ' + i + ': مستحق ' + fmt(d) + ' — مدفوع ' + fmt(p) + ' — متبقي ' + fmt(Math.max(0, d - p)));
       }
       lines.push('الإجمالي: مدفوع ' + fmt(totP) + ' من ' + fmt(totD) + ' — المتبقي الكلي ' + fmt(Math.max(0, totD - totP)));
-      lines.push('شهر القبض: ' + m.payoutMonth + ' — مبلغ القبض: ' + fmt(payoutAmount(m)) + (payoutDone(m.payoutMonth) ? ' (تم القبض)' : ''));
+      memberSplits(m).forEach(function(s){
+        lines.push('القبض في الشهر ' + s.month + ': ' + fmt(payoutInMonth(m, s.month)) +
+          (s.frac < 1 - 1e-9 ? ' (' + fracLabel(s.frac) + ' القبض الكلي ' + fmt(payoutAmount(m)) + ')' : '') +
+          (payoutDone(s.month) ? ' (تم القبض)' : ''));
+      });
       return lines.join('\n');
     }
 
@@ -1974,19 +2096,31 @@
       $('addMemberBtn').addEventListener('click', function(){ openMemberModal(null); });
       $('mShares').addEventListener('change', updateMemberCalc);
       $('mPayoutMonth').addEventListener('change', updateMemberCalc);
+      $('mPayoutMonth2').addEventListener('change', updateMemberCalc);
+      $('mSplitFrac').addEventListener('change', updateMemberCalc);
+      $('mSplitMode').addEventListener('change', function(){ toggleSplitUI(); updateMemberCalc(); });
       $('mMsgMode').addEventListener('change', toggleMsgText);
 
-      /* نقل شهر قبض عضو من جدول القبض: التغيير في القائمة بيتنفذ فوراً */
+      /* نقل نصيب قبض عضو من جدول القبض: التغيير في القائمة بيتنفذ فوراً —
+         كل نصيب بيتنقل لوحده، ولو العضو له نصيب أصلاً في الشهر الهدف
+         بيندمجوا في نصيب واحد بنفس الشهر */
       document.addEventListener('change', function(ev){
-        var sel = ev.target && ev.target.closest ? ev.target.closest('[data-movem]') : null;
+        var sel = ev.target && ev.target.closest ? ev.target.closest('[data-movesplit]') : null;
         if (!sel) return;
-        var m = memberById(sel.dataset.movem); if (!m) return;
-        var nm = +sel.value || m.payoutMonth;
-        if (nm === m.payoutMonth) return;
-        var old = m.payoutMonth;
-        m.payoutMonth = nm;
+        var m = memberById(sel.dataset.movesplit); if (!m) return;
+        var from = +sel.dataset.from;
+        var nm = +sel.value || from;
+        if (nm === from) return;
+        var sp = memberSplits(m).map(function(s){ return { month: s.month, frac: s.frac }; });
+        var part = null, target = null;
+        sp.forEach(function(s){ if (s.month === from) part = s; if (s.month === nm) target = s; });
+        if (!part) return;
+        if (target){ target.frac = Math.round((target.frac + part.frac) * 10000) / 10000; sp = sp.filter(function(s){ return s !== part; }); }
+        else part.month = nm;
+        m.payoutSplits = sp;
+        m.payoutMonth = memberSplits(m)[0].month;
         save(); flushPush(); renderAll();
-        toast('تم نقل قبض «' + m.name + '» من الشهر ' + old + ' إلى الشهر ' + nm);
+        toast('تم نقل نصيب قبض «' + m.name + '» من الشهر ' + from + ' إلى الشهر ' + nm);
       });
       $('saveMemberBtn').addEventListener('click', saveMember);
       $('collectMonth').addEventListener('change', renderCollect);
@@ -2026,7 +2160,7 @@
         else if (act === 'payoutmsg'){
           var pm = memberById(id); if (!pm) return;
           if (pm.msgMode === 'off'){ toast('رسائل «' + pm.name + '» موقوفة — فعّلها من تعديل العضو في تبويب الأعضاء'); return; }
-          openWa(pm.phone, payoutText(pm));
+          openWa(pm.phone, payoutText(pm, +b.dataset.month || pm.payoutMonth));
         }
         else if (act === 'setpdate'){
           var pmo = +b.dataset.month;
